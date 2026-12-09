@@ -287,7 +287,7 @@
      "kind": "zip",
      "top": "직접 설치 파일",
      "label": "ZIP 내려받기",
-     "url": "wordpeek/WordPeek-0.3.2.zip"
+     "url": "wordpeek/WordPeek-0.4.0.zip"
     }
    ],
    "links": [
@@ -297,9 +297,11 @@
     }
    ],
    "langs": [
-    "ko"
+    "ko",
+    "en",
+    "fr"
    ],
-   "lang_note": "영어·한국어 단어를 한국어로 풀어 줘요",
+   "lang_note": "화면은 한국어·영어·프랑스어(브라우저 언어를 따라요), 단어 뜻은 한국어로 풀어 줘요",
    "i18n": {
     "en": {
      "name": "WordPeek",
@@ -309,7 +311,7 @@
       "Free",
       "Chrome · Edge extension"
      ],
-     "lang_note": "Meanings and app screens are in Korean (English screens in progress)",
+     "lang_note": "Screens in Korean, English and French (follows your browser language); meanings are given in Korean",
      "buttons": [
       {
        "top": "Chrome Web Store",
@@ -337,7 +339,7 @@
       "Gratuit",
       "Extension Chrome · Edge"
      ],
-     "lang_note": "Les définitions et l'interface sont en coréen (interface française en cours)",
+     "lang_note": "Interface en coréen, anglais et français (selon la langue du navigateur) ; définitions en coréen",
      "buttons": [
       {
        "top": "Chrome Web Store",

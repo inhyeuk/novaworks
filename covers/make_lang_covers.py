@@ -57,7 +57,8 @@ REMAKE = {
  ("mirago", "en"): {"split": 760, "h": "AI-made dramas,<br>sorted by genre", "fs": 54, "s": ["New episodes are added automatically"],
                     "p": ["Free", "PC · Android"]},
  ("wordpeek", "en"): {"split": 520, "h": "Hover a word,<br>see it in Korean", "fs": 50, "s": ["English web pages made easy for Korean speakers"],
-                      "p": ["Free", "Chrome · Edge"]},
+                      "p": ["Free", "Chrome · Edge"],
+                      "shot": "wordpeek-en-shot.png", "shot_crop": (100, 284, 880, 728), "frame": (571, 152, 518, 296)},
 }
 RP_NAMES_FR = ["Thaïlande", "Japon", "Singapour", "Malaisie", "Indonésie", "Taïwan", "Chine", "Philippines", "Viêt Nam"]
 REMAKE.update({
@@ -67,7 +68,8 @@ REMAKE.update({
  ("mirago", "fr"): {"split": 760, "h": "Des séries créées par<br>l'IA, classées par genre", "fs": 48,
                     "s": ["Nouveaux épisodes ajoutés automatiquement"], "p": ["Gratuit", "PC · Android"]},
  ("wordpeek", "fr"): {"split": 520, "h": "Survolez un mot,<br>lisez-le en coréen", "fs": 46,
-                      "s": ["L'anglais sur le web, plus facile pour les coréanophones"], "p": ["Gratuit", "Chrome · Edge"]},
+                      "s": ["L'anglais sur le web, plus facile pour les coréanophones"], "p": ["Gratuit", "Chrome · Edge"],
+                      "shot": "wordpeek-fr-shot.png", "shot_crop": (100, 284, 880, 728), "frame": (571, 152, 518, 296)},
 })
 RHTML = """<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}html,body{width:1140px;height:600px;overflow:hidden}
@@ -79,7 +81,8 @@ h1{font-size:{fs}px;line-height:1.2;font-weight:800;letter-spacing:-.3px}
 .s{margin-top:16px;font-size:21px;opacity:.95;line-height:1.5}
 .pills{margin-top:22px;display:flex;gap:10px}.pills span{font-size:20px;font-weight:700;padding:6px 20px;border-radius:999px;border:2.5px solid #fff}
 .lb{position:absolute;font-size:16px;font-weight:700;text-shadow:0 1px 4px #000c;display:flex;align-items:center;padding-left:8px}
-</style></head><body><img class="ic" src="{icon}">{title}<div class="txt"><h1>{h}</h1>{s}<div class="pills">{p}</div></div>{labels}</body></html>"""
+.shot{position:absolute;border-radius:16px;overflow:hidden;background:#fff}.shot img{width:100%;height:100%;object-fit:cover;display:block}
+</style></head><body><img class="ic" src="{icon}">{title}<div class="txt"><h1>{h}</h1>{s}<div class="pills">{p}</div></div>{labels}{shot}</body></html>"""
 
 
 def remake(app, lang, t):
@@ -109,13 +112,19 @@ def remake(app, lang, t):
     bgp = tmp / "bg.png"
     bg.save(bgp)
     title = f'<div class="tt">{t["title"]}</div>' if t.get("title") else ""
+    shot = ""
+    if t.get("shot"):   # 원래 그림의 화면 칸(frame) 위에 실제 앱 화면(shot_crop 부분)을 덮어 붙인다
+        sp = tmp / "shot.png"
+        Image.open(ROOT / "covers" / t["shot"]).convert("RGB").crop(t["shot_crop"]).save(sp)
+        fx, fy, fw, fh = t["frame"]
+        shot = f'<div class="shot" style="left:{fx}px;top:{fy}px;width:{fw}px;height:{fh}px"><img src="{uri(sp)}"></div>'
     n_lines = t["h"].count("<br>") + 1
     topy = 200 if t.get("title") else max(170, 300 - n_lines * t["fs"] // 2 - 40)
     html = (RHTML.replace("{bg}", uri(bgp)).replace("{icon}", uri(ROOT / "img" / f"{app}-icon.png")).replace("{title}", title)
             .replace("{top}", str(topy)).replace("{w}", str(sx - 80)).replace("{fs}", str(t["fs"])).replace("{h}", t["h"])
             .replace("{s}", "".join(f'<div class="s">{x}</div>' for x in t["s"]))
             .replace("{p}", "".join(f"<span>{x}</span>" for x in t["p"]))
-            .replace("{labels}", "".join(f'<div class="lb" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{n}</div>'
+            .replace("{shot}", shot).replace("{labels}", "".join(f'<div class="lb" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{n}</div>'
                                          for (x, y, w, h, n) in t.get("labels", []))))
     (tmp / "c.html").write_text(html, encoding="utf-8")
     png = tmp / "c.png"

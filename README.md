@@ -9,3 +9,5 @@
 - 번역(12-10 사장님 '언어를 고르면 그 언어로 설명'): 페이지 글자 build.py PAGE(ko·en·fr), 앱 글자 apps.json `i18n`. 처음 언어 = 전에 고른 것 → 브라우저 언어 → 한국어. 포스터 그림(img/*-cover.jpg) 속 글자는 한국어 그대로.
 - 언어별 포스터(12-10): `python covers/make_lang_covers.py` → img/<앱>-cover-<언어>.jpg(글자는 그 파일 TEXT, 화면 사진 covers/<앱>-<언어>-shot.png = 실제 앱 화면). apps.json i18n.<언어>.cover 에 경로. 워키 en·fr 완료(화면 = 그 언어로 띄운 실제 앱 화면, 같은 장면·같은 자르기, 보드 내용은 walkie tools/promo/gen_promo_board.py 를 프랑스어로 바꿔 만든 것).
 - 영어·프랑스어 소개(12-10 사장님): 레디포트·미라고·워드픽도 i18n.en·fr(소개 글·포스터)이 있어 English·Français 목록에 보임. 카드 '사용 언어'는 실제 앱 화면 언어(한국어)로 두고 'English version in progress' 안내. 포스터는 covers/make_lang_covers.py REMAKE(원래 포스터 오른쪽 그림 유지·왼쪽 글만 영어). 앱이 영어 화면을 갖추면 langs 에 en 추가·lang_note 바꾸고, 영어 화면으로 포스터를 다시 찍기.
+- 포스터 다시 쓰기(remake)에 shot·shot_crop·frame 을 주면 원래 그림의 화면 칸 위에 실제 앱 화면을 덮어 붙임(12-10 WordPeek 0.4.0 영어·프랑스어). 앱이 번역을 마치면 covers/<앱>-en-shot.png·<앱>-fr-shot.png 로 같은 방식.
+- WordPeek 개인정보 처리방침(wordpeek/privacy.html)은 한 주소에 한국어·English·Français — ?lang= 또는 사이트에서 고른 언어(nw-lang)·브라우저 언어로 자동 선택.
