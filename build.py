@@ -78,6 +78,12 @@ def button(b, key=""):
     return f'<a class="dl k-{kind}" href="{E(url)}"{ext}{attrs}>{inner}</a>'
 
 
+def shown_in(a):
+    """그 언어 목록에 보일 언어: 앱 화면 언어(langs) + 사이트 소개가 있는 언어(i18n)."""
+    codes = a.get("langs", ["ko"])
+    return codes + [k for k in (a.get("i18n") or {}) if k not in codes]
+
+
 def card(a):
     i = a["id"]
     main = next((b for b in a["buttons"] if b.get("url") and not b.get("soon")), None)
@@ -88,9 +94,9 @@ def card(a):
     links = " · ".join(f'<a href="{E(l["url"])}" data-k="{i}.l{n}">{E(l["label"])}</a>' for n, l in enumerate(a.get("links", [])))
     codes = a.get("langs", ["ko"])
     langs = "".join(f'<span>{E(LANG_NAME.get(k, k))}</span>' for k in codes)
-    note = f'<small data-k="{i}.lang_note">{E(a["lang_note"])}</small>' if a.get("lang_note") else ""
+    note = f'<small data-k="{i}.lang_note"{"" if a.get("lang_note") else " hidden"}>{E(a.get("lang_note", ""))}</small>'
     btns = "".join(button(b, f"{i}.b{n}") for n, b in enumerate(a["buttons"]))
-    return f'''<article class="app" id="{i}" data-plat="{" ".join(a["platforms"])}" data-lang="{" ".join(codes)}" style="--c:{a.get("color", "#334155")}">
+    return f'''<article class="app" id="{i}" data-plat="{" ".join(a["platforms"])}" data-lang="{" ".join(shown_in(a))}" style="--c:{a.get("color", "#334155")}">
  {cover}
  <div class="body">
   <div class="head"><img class="ic" src="img/{i}-icon.png" alt=""><div><h2 data-k="{i}.name">{E(a["name"])}</h2><div class="tags" data-k="{i}.badges">{badges}</div></div></div>
@@ -108,8 +114,9 @@ def app_texts(a, lang):
     tr = (a.get("i18n") or {}).get(lang, {}) if lang != "ko" else {}
     i, out = a["id"], {}
     for f in ("name", "tagline", "desc", "lang_note"):
-        if a.get(f):
-            out[f"{i}.{f}"] = tr.get(f, a[f])
+        if a.get(f) or tr.get(f):
+            out[f"{i}.{f}"] = tr.get(f, a.get(f, ""))
+    out.setdefault(f"{i}.lang_note", "")
     out[f"{i}.badges"] = tr.get("badges", a.get("badges", []))
     out[f"{i}.cover"] = tr.get("cover", f"img/{i}-cover.jpg")   # 언어별 포스터(covers/make_lang_covers.py)
     tb = tr.get("buttons", [])
@@ -202,7 +209,7 @@ function apply(){const L=sel.value,P=D.page[L],A=D.apps[L];let n=0;
  document.getElementById('mine').textContent=P.mine.replace('{dev}',P['d_'+dev]);
  document.body.style.setProperty('--mine',JSON.stringify(P.minetag));
  document.querySelectorAll('[data-k]').forEach(e=>{const v=A[e.dataset.k];if(v==null)return;
-  if(e.tagName==='IMG'){if(e.getAttribute('src')!==v)e.src=v;}else if(Array.isArray(v))e.innerHTML=v.map(t=>'<span class="tag">'+esc(t)+'</span>').join('');else e.textContent=v;});
+  if(e.tagName==='IMG'){if(e.getAttribute('src')!==v)e.src=v;}else if(Array.isArray(v))e.innerHTML=v.map(t=>'<span class="tag">'+esc(t)+'</span>').join('');else{e.textContent=v;if(e.tagName==='SMALL')e.hidden=!v;}});
  document.querySelectorAll('.app[data-plat]').forEach(a=>{const ok=(plat==='all'||a.dataset.plat.split(' ').includes(plat))&&a.dataset.lang.split(' ').includes(L);
   a.classList.toggle('hide',!ok);if(ok)n++;const h=a.querySelector('h2').textContent;const cv=a.querySelector('.cover');
   if(cv){cv.setAttribute('aria-label',h);cv.querySelector('img').alt=h+' '+P.shot;}});
@@ -223,10 +230,10 @@ def build():
     cards = "\n".join(card(a) for a in apps)
     used = []
     for a in apps:
-        for k in a.get("langs", ["ko"]):
+        for k in shown_in(a):
             if k not in used:
                 used.append(k)
-    cnt = {k: sum(1 for a in apps if k in a.get("langs", ["ko"])) for k in used}
+    cnt = {k: sum(1 for a in apps if k in shown_in(a)) for k in used}
     used = [k for k in used if k in PAGE]   # 페이지 글자가 준비된 언어만 고를 수 있음
     opts = "".join(f'<option value="{k}">{E(LANG_NAME.get(k, k))} ({cnt[k]})</option>' for k in used)
     data = {"page": {k: PAGE[k] for k in used},

@@ -8,3 +8,4 @@
 - 언어(12-10 사장님): apps.json 각 앱 `langs`(화면 언어 코드)·`lang_note` → 맨 위 '언어 Language' 고르기로 그 언어로 쓸 수 있는 앱만 보임(PC·휴대폰 고르기와 함께 적용, 고른 언어는 브라우저에 기억). 새 언어 이름은 build.py LANG_NAME.
 - 번역(12-10 사장님 '언어를 고르면 그 언어로 설명'): 페이지 글자 build.py PAGE(ko·en·fr), 앱 글자 apps.json `i18n`. 처음 언어 = 전에 고른 것 → 브라우저 언어 → 한국어. 포스터 그림(img/*-cover.jpg) 속 글자는 한국어 그대로.
 - 언어별 포스터(12-10): `python covers/make_lang_covers.py` → img/<앱>-cover-<언어>.jpg(글자는 그 파일 TEXT, 화면 사진 covers/<앱>-<언어>-shot.png = 실제 앱 화면). apps.json i18n.<언어>.cover 에 경로. 워키 en·fr 완료(화면 = 그 언어로 띄운 실제 앱 화면, 같은 장면·같은 자르기, 보드 내용은 walkie tools/promo/gen_promo_board.py 를 프랑스어로 바꿔 만든 것).
+- 영어 소개(12-10 사장님): 레디포트·미라고·워드픽도 i18n.en(소개 글·포스터)이 있어 English 목록에 보임. 카드 '사용 언어'는 실제 앱 화면 언어(한국어)로 두고 'English version in progress' 안내. 포스터는 covers/make_lang_covers.py REMAKE(원래 포스터 오른쪽 그림 유지·왼쪽 글만 영어). 앱이 영어 화면을 갖추면 langs 에 en 추가·lang_note 바꾸고, 영어 화면으로 포스터를 다시 찍기.

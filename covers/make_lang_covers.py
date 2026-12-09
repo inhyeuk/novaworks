@@ -2,7 +2,7 @@
 글자는 아래 TEXT, 화면 사진은 covers/<앱>-<언어>-shot.png(실제 앱 화면). 결과 img/<앱>-cover-<언어>.jpg"""
 import base64, os, subprocess, sys, tempfile
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageFilter, ImageEnhance
 
 ROOT = Path(__file__).resolve().parent.parent
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
@@ -46,7 +46,81 @@ def make(app, lang, t):
     print(out, out.stat().st_size)
 
 
+# 원래 한국어 포스터의 오른쪽 그림은 그대로 두고, 왼쪽 글자 칸만 지워 그 언어 글로 다시 쓴다.
+# split: 지울 왼쪽 폭, labels: 그림 위 글자(예: 나라 이름)를 흐리게 지우고 새로 쓸 자리 [(x, y, w, h, 글)]
+RP_TILES = [(666, 62), (822, 62), (978, 62), (666, 226), (822, 226), (978, 226), (666, 389), (822, 389), (978, 389)]
+RP_NAMES = ["Thailand", "Japan", "Singapore", "Malaysia", "Indonesia", "Taiwan", "China", "Philippines", "Vietnam"]
+REMAKE = {
+ ("readyport", "en"): {"split": 600, "h": "The app fills in your<br>arrival card. You just<br>tap submit.", "fs": 40, "title": "ReadyPort",
+                       "s": ["Passport details stay on this phone · Opens offline", "Not affiliated with any government agency"], "p": [],
+                       "labels": [(x + 6, y + 108, 132, 38, n) for (x, y), n in zip(RP_TILES, RP_NAMES)]},
+ ("mirago", "en"): {"split": 760, "h": "AI-made dramas,<br>sorted by genre", "fs": 54, "s": ["New episodes are added automatically"],
+                    "p": ["Free", "PC · Android"]},
+ ("wordpeek", "en"): {"split": 520, "h": "Hover a word,<br>see it in Korean", "fs": 50, "s": ["English web pages made easy for Korean speakers"],
+                      "p": ["Free", "Chrome · Edge"]},
+}
+RHTML = """<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}html,body{width:1140px;height:600px;overflow:hidden}
+body{font-family:"Segoe UI",sans-serif;color:#fff;background:url({bg}) no-repeat 0 0/1140px 600px;position:relative}
+.ic{position:absolute;left:60px;top:70px;width:84px;height:84px;border-radius:20px}
+.tt{position:absolute;left:162px;top:84px;font-size:44px;font-weight:700}
+.txt{position:absolute;left:60px;top:{top}px;width:{w}px}
+h1{font-size:{fs}px;line-height:1.2;font-weight:800;letter-spacing:-.3px}
+.s{margin-top:16px;font-size:21px;opacity:.95;line-height:1.5}
+.pills{margin-top:22px;display:flex;gap:10px}.pills span{font-size:20px;font-weight:700;padding:6px 20px;border-radius:999px;border:2.5px solid #fff}
+.lb{position:absolute;font-size:16px;font-weight:700;text-shadow:0 1px 4px #000c;display:flex;align-items:center;padding-left:8px}
+</style></head><body><img class="ic" src="{icon}">{title}<div class="txt"><h1>{h}</h1>{s}<div class="pills">{p}</div></div>{labels}</body></html>"""
+
+
+def remake(app, lang, t):
+    src = Image.open(ROOT / "img" / f"{app}-cover.jpg").convert("RGB")
+    W, H = src.size
+    bg = src.copy()
+    sx = t["split"]
+    bot = [src.getpixel((x, H - 3)) for x in range(W)]   # 맨 아래·맨 위 줄 색 = 바탕 그라데이션
+    top = [src.getpixel((x, 2)) for x in range(W)]
+    px = bg.load()
+
+    def grad(x, y):
+        f = y / (H - 1)
+        return tuple(int(top[x][k] * (1 - f) + bot[x][k] * f) for k in range(3))
+
+    for x in range(min(W, sx + 40)):
+        a = 0 if x < sx else (x - sx) / 40   # 경계 40px 부드럽게
+        for y in range(H):
+            g = grad(x, y)
+            o = src.getpixel((x, y))
+            px[x, y] = tuple(int(g[k] * (1 - a) + o[k] * a) for k in range(3))
+    for (x, y, w, h, _) in t.get("labels", []):
+        box = (x, y, x + w, y + h)
+        reg = bg.crop(box).filter(ImageFilter.GaussianBlur(9))
+        bg.paste(ImageEnhance.Brightness(reg).enhance(0.7), box)
+    tmp = Path(tempfile.mkdtemp())
+    bgp = tmp / "bg.png"
+    bg.save(bgp)
+    title = f'<div class="tt">{t["title"]}</div>' if t.get("title") else ""
+    n_lines = t["h"].count("<br>") + 1
+    topy = 200 if t.get("title") else max(170, 300 - n_lines * t["fs"] // 2 - 40)
+    html = (RHTML.replace("{bg}", uri(bgp)).replace("{icon}", uri(ROOT / "img" / f"{app}-icon.png")).replace("{title}", title)
+            .replace("{top}", str(topy)).replace("{w}", str(sx - 80)).replace("{fs}", str(t["fs"])).replace("{h}", t["h"])
+            .replace("{s}", "".join(f'<div class="s">{x}</div>' for x in t["s"]))
+            .replace("{p}", "".join(f"<span>{x}</span>" for x in t["p"]))
+            .replace("{labels}", "".join(f'<div class="lb" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{n}</div>'
+                                         for (x, y, w, h, n) in t.get("labels", []))))
+    (tmp / "c.html").write_text(html, encoding="utf-8")
+    png = tmp / "c.png"
+    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={tmp / 'p'}",
+                    "--window-size=1140,600", f"--screenshot={png}", (tmp / "c.html").as_uri()],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+    out = ROOT / "img" / f"{app}-cover-{lang}.jpg"
+    Image.open(png).convert("RGB").crop((0, 0, 1140, 600)).save(out, quality=86, optimize=True)
+    print(out, out.stat().st_size)
+
+
 if __name__ == "__main__":
     for (app, lang), t in TEXT.items():
         if len(sys.argv) < 2 or app in sys.argv[1:]:
             make(app, lang, t)
+    for (app, lang), t in REMAKE.items():
+        if len(sys.argv) < 2 or app in sys.argv[1:]:
+            remake(app, lang, t)

@@ -1,5 +1,5 @@
 {
- "_설명": "NovaWorks 내려받기 사이트 목록. 새 앱이 생기면 여기 한 칸 추가 → python build.py → index.html 다시 만들어짐. platforms: pc·mobile·browser. btn.kind: windows·android·play·chrome·edge·web·zip·appstore·mac. soon=true 면 '준비 중' 표시(누르지 않음). langs: 앱 화면에서 쓸 수 있는 언어 코드 목록(ko·en·fr…, build.py LANG_NAME) — 맨 위 언어 고르기·카드 '사용 언어'에 쓰임, 빠지면 ko. lang_note(선택): 한 줄 설명. i18n(선택): {'en': {name·tagline·desc·badges·lang_note·buttons[{top,label}]·links[글]·cover(그 언어 포스터 경로)}} — 그 언어를 고르면 이 글로 바뀜(없는 칸은 한국어). 고를 수 있는 언어는 build.py PAGE 에 페이지 글자가 있는 것만.",
+ "_설명": "NovaWorks 내려받기 사이트 목록. 새 앱이 생기면 여기 한 칸 추가 → python build.py → index.html 다시 만들어짐. platforms: pc·mobile·browser. btn.kind: windows·android·play·chrome·edge·web·zip·appstore·mac. soon=true 면 '준비 중' 표시(누르지 않음). langs: 앱 화면에서 쓸 수 있는 언어 코드 목록(ko·en·fr…, build.py LANG_NAME) — 맨 위 언어 고르기·카드 '사용 언어'에 쓰임, 빠지면 ko. lang_note(선택): 한 줄 설명. i18n(선택): {'en': {name·tagline·desc·badges·lang_note·buttons[{top,label}]·links[글]·cover(그 언어 포스터 경로)}} — 그 언어를 고르면 이 글로 바뀜(없는 칸은 한국어). 고를 수 있는 언어는 build.py PAGE 에 페이지 글자가 있는 것만. 앱 화면이 그 언어가 아니어도 i18n 에 그 언어 소개가 있으면 그 언어 목록에 보임(카드 '사용 언어'는 실제 화면 언어 langs 그대로). ★버튼 글(예: 심사 중→받기)을 바꾸면 i18n 버튼 글도 같이 바꿀 것.",
  "apps": [
   {
    "id": "readyport",
@@ -24,7 +24,26 @@
    ],
    "langs": [
     "ko"
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "ReadyPort",
+     "tagline": "Fill in arrival cards before you fly",
+     "desc": "The app fills in the fields of your arrival card; you just tap submit yourself. Your passport details stay only on your phone, and it lists what to prepare for each country, day by day.",
+     "badges": [
+      "Free",
+      "Android"
+     ],
+     "lang_note": "App screens are in Korean for now (English version in progress)",
+     "buttons": [
+      {
+       "top": "Get it on",
+       "label": "Google Play"
+      }
+     ],
+     "cover": "img/readyport-cover-en.jpg"
+    }
+   }
   },
   {
    "id": "mirago",
@@ -64,7 +83,35 @@
    "langs": [
     "ko"
    ],
-   "lang_note": "작품은 대부분 한국어(일부 영어)"
+   "lang_note": "작품은 대부분 한국어(일부 영어)",
+   "i18n": {
+    "en": {
+     "name": "Mirago",
+     "tagline": "AI-made dramas, sorted by genre",
+     "desc": "Mirago gathers AI-made video series from YouTube and shows them like dramas, by episode and by genre. New episodes are added automatically.",
+     "badges": [
+      "Free",
+      "PC",
+      "Android"
+     ],
+     "lang_note": "App screens are in Korean for now (English version in progress). Most shows are in Korean, some in English.",
+     "buttons": [
+      {
+       "top": "For PC",
+       "label": "Windows"
+      },
+      {
+       "top": "For phone",
+       "label": "Android APK"
+      },
+      {
+       "top": "No install",
+       "label": "Watch on the web"
+      }
+     ],
+     "cover": "img/mirago-cover-en.jpg"
+    }
+   }
   },
   {
    "id": "walkie",
@@ -209,7 +256,37 @@
    "langs": [
     "ko"
    ],
-   "lang_note": "영어·한국어 단어를 한국어로 풀어 줘요"
+   "lang_note": "영어·한국어 단어를 한국어로 풀어 줘요",
+   "i18n": {
+    "en": {
+     "name": "WordPeek",
+     "tagline": "Hover over an English word to see its meaning in Korean",
+     "desc": "Reading a web page and stuck on a word? Hover over it and a meaning card pops up, in Korean. Made for Korean speakers reading English. Free, no sign-up.",
+     "badges": [
+      "Free",
+      "Chrome · Edge extension"
+     ],
+     "lang_note": "Meanings and app screens are in Korean (English screens in progress)",
+     "buttons": [
+      {
+       "top": "Chrome Web Store",
+       "label": "In review"
+      },
+      {
+       "top": "Edge Add-ons",
+       "label": "In review"
+      },
+      {
+       "top": "Direct install file",
+       "label": "Download ZIP"
+      }
+     ],
+     "links": [
+      "Privacy policy"
+     ],
+     "cover": "img/wordpeek-cover-en.jpg"
+    }
+   }
   }
  ]
 }
