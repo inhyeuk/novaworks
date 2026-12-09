@@ -10,7 +10,7 @@ TEXT = {
  ("walkie", "en"): {"h": "Talk and draw<br>together on one board", "s": "Group calls · Chat · Shared whiteboard",
                     "p": ["Free beta", "Free until the end of 2026"], "fs": 46, "shot": "walkie-en-shot.png"},
  ("walkie", "fr"): {"h": "Parlez et dessinez<br>ensemble sur un tableau", "s": "Appels de groupe · Chat · Tableau partagé",
-                    "p": ["Bêta gratuite", "Gratuit jusqu'à fin 2026"], "fs": 44, "shot": "walkie-en-shot.png"},
+                    "p": ["Bêta gratuite", "Gratuit jusqu'à fin 2026"], "fs": 44, "shot": "walkie-fr-shot.png"},
 }
 HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}html,body{width:1140px;height:600px;overflow:hidden}

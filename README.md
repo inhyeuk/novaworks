@@ -7,4 +7,4 @@
 - 공개(첫 게시·저장소 만들기)는 사장님 승인권 T2612096088af — 실행은 [공통표준].
 - 언어(12-10 사장님): apps.json 각 앱 `langs`(화면 언어 코드)·`lang_note` → 맨 위 '언어 Language' 고르기로 그 언어로 쓸 수 있는 앱만 보임(PC·휴대폰 고르기와 함께 적용, 고른 언어는 브라우저에 기억). 새 언어 이름은 build.py LANG_NAME.
 - 번역(12-10 사장님 '언어를 고르면 그 언어로 설명'): 페이지 글자 build.py PAGE(ko·en·fr), 앱 글자 apps.json `i18n`. 처음 언어 = 전에 고른 것 → 브라우저 언어 → 한국어. 포스터 그림(img/*-cover.jpg) 속 글자는 한국어 그대로.
-- 언어별 포스터(12-10): `python covers/make_lang_covers.py` → img/<앱>-cover-<언어>.jpg(글자는 그 파일 TEXT, 화면 사진 covers/<앱>-<언어>-shot.png = 실제 앱 화면). apps.json i18n.<언어>.cover 에 경로. 워키 en·fr 완료(프랑스어판도 앱 화면 사진은 영어판).
+- 언어별 포스터(12-10): `python covers/make_lang_covers.py` → img/<앱>-cover-<언어>.jpg(글자는 그 파일 TEXT, 화면 사진 covers/<앱>-<언어>-shot.png = 실제 앱 화면). apps.json i18n.<언어>.cover 에 경로. 워키 en·fr 완료(프랑스어판 화면 = 프랑스어로 띄운 실제 앱 화면, 보드 내용은 walkie tools/promo/gen_promo_board.py 를 프랑스어로 바꿔 만든 것).
