@@ -81,7 +81,7 @@ def button(b, key=""):
 def card(a):
     i = a["id"]
     main = next((b for b in a["buttons"] if b.get("url") and not b.get("soon")), None)
-    cover = f'<img src="img/{i}-cover.jpg" alt="{E(a["name"])}" loading="lazy">'
+    cover = f'<img src="img/{i}-cover.jpg" alt="{E(a["name"])}" data-k="{i}.cover" loading="lazy">'
     cover = (f'<a class="cover" href="{E(main["url"])}" aria-label="{E(a["name"])}">{cover}'
              f'<span class="play" data-t="play">지금 받기 →</span></a>') if main else f'<div class="cover">{cover}</div>'
     badges = "".join(f'<span class="tag">{E(t)}</span>' for t in a.get("badges", []))
@@ -111,6 +111,7 @@ def app_texts(a, lang):
         if a.get(f):
             out[f"{i}.{f}"] = tr.get(f, a[f])
     out[f"{i}.badges"] = tr.get("badges", a.get("badges", []))
+    out[f"{i}.cover"] = tr.get("cover", f"img/{i}-cover.jpg")   # 언어별 포스터(covers/make_lang_covers.py)
     tb = tr.get("buttons", [])
     for n, b in enumerate(a["buttons"]):
         t = tb[n] if n < len(tb) else {}
@@ -201,7 +202,7 @@ function apply(){const L=sel.value,P=D.page[L],A=D.apps[L];let n=0;
  document.getElementById('mine').textContent=P.mine.replace('{dev}',P['d_'+dev]);
  document.body.style.setProperty('--mine',JSON.stringify(P.minetag));
  document.querySelectorAll('[data-k]').forEach(e=>{const v=A[e.dataset.k];if(v==null)return;
-  if(Array.isArray(v))e.innerHTML=v.map(t=>'<span class="tag">'+esc(t)+'</span>').join('');else e.textContent=v;});
+  if(e.tagName==='IMG'){if(e.getAttribute('src')!==v)e.src=v;}else if(Array.isArray(v))e.innerHTML=v.map(t=>'<span class="tag">'+esc(t)+'</span>').join('');else e.textContent=v;});
  document.querySelectorAll('.app[data-plat]').forEach(a=>{const ok=(plat==='all'||a.dataset.plat.split(' ').includes(plat))&&a.dataset.lang.split(' ').includes(L);
   a.classList.toggle('hide',!ok);if(ok)n++;const h=a.querySelector('h2').textContent;const cv=a.querySelector('.cover');
   if(cv){cv.setAttribute('aria-label',h);cv.querySelector('img').alt=h+' '+P.shot;}});
