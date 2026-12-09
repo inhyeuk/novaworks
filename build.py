@@ -46,12 +46,14 @@ def card(a):
              f'<span class="play">지금 받기 →</span></a>') if main else f'<div class="cover">{cover}</div>'
     badges = "".join(f'<span class="tag">{E(t)}</span>' for t in a.get("badges", []))
     links = " · ".join(f'<a href="{E(l["url"])}">{E(l["label"])}</a>' for l in a.get("links", []))
+    langs = "".join(f'<div><dt>{E(l["k"])}</dt><dd>{"".join(f"<span>{E(x)}</span>" for x in l["v"])}</dd></div>' for l in a.get("langs", []))
     return f'''<article class="app" id="{a["id"]}" data-plat="{" ".join(a["platforms"])}" style="--c:{a.get("color", "#334155")}">
  {cover}
  <div class="body">
   <div class="head"><img class="ic" src="img/{a["id"]}-icon.png" alt=""><div><h2>{E(a["name"])}</h2><div class="tags">{badges}</div></div></div>
   <p class="tl">{E(a["tagline"])}</p>
   <p class="desc">{E(a["desc"])}</p>
+  {f'<div class="langs"><p class="lh">🌐 사용 가능한 언어</p><dl>{langs}</dl></div>' if langs else ""}
   <div class="btns">{"".join(button(b) for b in a["buttons"])}</div>
   {f'<p class="links">{links}</p>' if links else ""}
  </div>
@@ -106,6 +108,12 @@ main{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-tem
 .dl.pick{outline:3px solid #facc15;outline-offset:2px}
 .dl.pick::after{content:"내 기기";font-size:10.5px;font-weight:700;background:#facc15;color:#111;border-radius:5px;padding:0 5px;margin-left:4px;white-space:nowrap}
 .links{margin:12px 0 0;font-size:13px;color:#8d9abb}
+.langs{margin:-4px 0 14px;padding:10px 12px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff14;font-size:13px}
+.langs .lh{margin:0 0 6px;font-weight:700;color:#e2e8f0;font-size:13px}
+.langs dl{margin:0}.langs dl div{display:flex;gap:8px;align-items:baseline;margin:3px 0}
+.langs dt{flex:none;width:64px;color:#8d9abb}
+.langs dd{margin:0;display:flex;flex-wrap:wrap;gap:4px}
+.langs dd span{padding:1px 8px;border-radius:6px;background:color-mix(in srgb,var(--c) 45%,#0000);color:#f1f5f9;font-weight:600}
 .next{border:2px dashed #ffffff26;background:transparent;align-items:center;justify-content:center;text-align:center;padding:30px;min-height:260px;color:#8d9abb}
 .next b{display:block;font-size:19px;color:#e2e8f0;margin:8px 0 4px}.next .plus{font-size:42px;line-height:1;color:#a78bfa}
 .howto{max-width:1180px;margin:0 auto 10px;padding:0 16px;color:#8d9abb;font-size:13.5px}
