@@ -5,3 +5,4 @@
 - 내려받기 주소는 GitHub Releases `latest/download/…` 고정 주소 — 새 버전을 올려도 사이트는 안 고쳐도 됨.
 - WordPeek 스토어 주소가 나오면 apps.json 의 wp-chrome·wp-edge 버튼에 url 넣고 soon 지우기.
 - 공개(첫 게시·저장소 만들기)는 사장님 승인권 T2612096088af — 실행은 [공통표준].
+- 언어(12-10 사장님): apps.json 각 앱 `langs`(화면 언어 코드)·`lang_note` → 맨 위 '언어 Language' 고르기로 그 언어로 쓸 수 있는 앱만 보임(PC·휴대폰 고르기와 함께 적용, 고른 언어는 브라우저에 기억). 새 언어 이름은 build.py LANG_NAME.

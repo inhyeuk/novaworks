@@ -23,6 +23,9 @@ ICON["mac"] = ICON["appstore"]
 DEVICE = {"windows": "pc", "zip": "pc", "chrome": "pc", "edge": "pc", "mac": "pc",
           "android": "android", "play": "android", "appstore": "ios", "web": "any"}
 FILTERS = [("all", "전체"), ("pc", "PC"), ("mobile", "휴대폰"), ("browser", "브라우저 확장")]
+# 언어 이름은 그 나라 말로(고르는 사람이 알아보게). 새 언어는 여기 한 줄 + apps.json langs 에 코드.
+LANG_NAME = {"ko": "한국어", "en": "English", "ja": "日本語", "zh": "中文", "vi": "Tiếng Việt", "th": "ไทย",
+             "es": "Español", "fr": "Français", "de": "Deutsch", "id": "Bahasa Indonesia"}
 
 
 def button(b):
@@ -46,14 +49,16 @@ def card(a):
              f'<span class="play">지금 받기 →</span></a>') if main else f'<div class="cover">{cover}</div>'
     badges = "".join(f'<span class="tag">{E(t)}</span>' for t in a.get("badges", []))
     links = " · ".join(f'<a href="{E(l["url"])}">{E(l["label"])}</a>' for l in a.get("links", []))
-    langs = "".join(f'<div><dt>{E(l["k"])}</dt><dd>{"".join(f"<span>{E(x)}</span>" for x in l["v"])}</dd></div>' for l in a.get("langs", []))
-    return f'''<article class="app" id="{a["id"]}" data-plat="{" ".join(a["platforms"])}" style="--c:{a.get("color", "#334155")}">
+    codes = a.get("langs", ["ko"])
+    langs = "".join(f'<span>{E(LANG_NAME.get(k, k))}</span>' for k in codes)
+    note = f'<small>{E(a["lang_note"])}</small>' if a.get("lang_note") else ""
+    return f'''<article class="app" id="{a["id"]}" data-plat="{" ".join(a["platforms"])}" data-lang="{" ".join(codes)}" style="--c:{a.get("color", "#334155")}">
  {cover}
  <div class="body">
   <div class="head"><img class="ic" src="img/{a["id"]}-icon.png" alt=""><div><h2>{E(a["name"])}</h2><div class="tags">{badges}</div></div></div>
   <p class="tl">{E(a["tagline"])}</p>
   <p class="desc">{E(a["desc"])}</p>
-  {f'<div class="langs"><p class="lh">🌐 사용 가능한 언어</p><dl>{langs}</dl></div>' if langs else ""}
+  <p class="langs" aria-label="사용 가능한 언어"><b>🌐 사용 언어</b>{langs}{note}</p>
   <div class="btns">{"".join(button(b) for b in a["buttons"])}</div>
   {f'<p class="links">{links}</p>' if links else ""}
  </div>
@@ -108,12 +113,16 @@ main{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-tem
 .dl.pick{outline:3px solid #facc15;outline-offset:2px}
 .dl.pick::after{content:"내 기기";font-size:10.5px;font-weight:700;background:#facc15;color:#111;border-radius:5px;padding:0 5px;margin-left:4px;white-space:nowrap}
 .links{margin:12px 0 0;font-size:13px;color:#8d9abb}
-.langs{margin:-4px 0 14px;padding:10px 12px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff14;font-size:13px}
-.langs .lh{margin:0 0 6px;font-weight:700;color:#e2e8f0;font-size:13px}
-.langs dl{margin:0}.langs dl div{display:flex;gap:8px;align-items:baseline;margin:3px 0}
-.langs dt{flex:none;width:64px;color:#8d9abb}
-.langs dd{margin:0;display:flex;flex-wrap:wrap;gap:4px}
-.langs dd span{padding:1px 8px;border-radius:6px;background:color-mix(in srgb,var(--c) 45%,#0000);color:#f1f5f9;font-weight:600}
+.langs{margin:-4px 0 14px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px;color:#8d9abb}
+.langs b{color:#cbd5e1;font-weight:700;margin-right:2px}
+.langs span{padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 45%,#0000);border:1px solid #ffffff1f;color:#f1f5f9;font-weight:600}
+.langs small{flex-basis:100%;font-size:12.5px}
+.langbar{margin-top:14px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar label{font-size:14px;color:#c3cbe0;font-weight:700}
+.langbar select{font:inherit;font-size:14px;padding:7px 34px 7px 14px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 10px center/18px;color:#fff;appearance:none;cursor:pointer}
+.langbar select option{color:#111}
+.empty{grid-column:1/-1;text-align:center;color:#8d9abb;padding:40px 10px;display:none}
+.empty.show{display:block}
 .next{border:2px dashed #ffffff26;background:transparent;align-items:center;justify-content:center;text-align:center;padding:30px;min-height:260px;color:#8d9abb}
 .next b{display:block;font-size:19px;color:#e2e8f0;margin:8px 0 4px}.next .plus{font-size:42px;line-height:1;color:#a78bfa}
 .howto{max-width:1180px;margin:0 auto 10px;padding:0 16px;color:#8d9abb;font-size:13.5px}
@@ -128,10 +137,16 @@ const ua=navigator.userAgent;const dev=/Android/i.test(ua)?'android':/iPhone|iPa
 document.querySelectorAll('.dl[data-dev="'+dev+'"]:not(.soon)').forEach(e=>e.classList.add('pick'));
 const name={pc:'PC',android:'안드로이드 휴대폰',ios:'아이폰'}[dev];
 document.getElementById('mine').textContent='지금 쓰시는 기기('+name+')에 맞는 버튼에 노란 테두리를 표시했어요.';
+let plat='all';const sel=document.getElementById('lang');
+function apply(){const L=sel.value;let n=0;
+ document.querySelectorAll('.app[data-plat]').forEach(a=>{const ok=(plat==='all'||a.dataset.plat.split(' ').includes(plat))&&(L==='all'||a.dataset.lang.split(' ').includes(L));a.classList.toggle('hide',!ok);if(ok)n++;});
+ document.getElementById('empty').classList.toggle('show',n===0);
+ try{localStorage.setItem('nw-lang',L)}catch(e){}}
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));
- const f=b.dataset.f;document.querySelectorAll('.app[data-plat]').forEach(a=>a.classList.toggle('hide',f!=='all'&&!a.dataset.plat.split(' ').includes(f)));
-});
+ document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));plat=b.dataset.f;apply();});
+sel.onchange=apply;
+try{const s=localStorage.getItem('nw-lang');if(s&&[...sel.options].some(o=>o.value===s))sel.value=s;}catch(e){}
+apply();
 """
 
 
@@ -139,6 +154,14 @@ def build():
     apps = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))["apps"]
     chips = "".join(f'<button data-f="{k}"{" class=on" if k == "all" else ""}>{v}</button>' for k, v in FILTERS)
     cards = "\n".join(card(a) for a in apps)
+    used = []
+    for a in apps:
+        for k in a.get("langs", ["ko"]):
+            if k not in used:
+                used.append(k)
+    cnt = {k: sum(1 for a in apps if k in a.get("langs", ["ko"])) for k in used}
+    opts = f'<option value="all">모든 언어 ({len(apps)})</option>' + "".join(
+        f'<option value="{k}">{E(LANG_NAME.get(k, k))} ({cnt[k]})</option>' for k in used)
     page = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NovaWorks — 프로그램 내려받기</title>
@@ -152,11 +175,13 @@ def build():
  <div class="logo"><i></i>NovaWorks</div>
  <h1>생활을 조금 더 편하게,<br><em>우리가 만든 앱을 한곳에서</em></h1>
  <p>PC용·휴대폰용 모두 여기서 무료로 받으세요. 새 앱이 나오면 이 페이지에 가장 먼저 올라와요.</p>
+ <div class="langbar"><label for="lang">🌐 언어 Language</label><select id="lang">{opts}</select></div>
  <div class="chips">{chips}</div>
  <div class="mine" id="mine"></div>
 </header>
 <main>
 {cards}
+<p class="empty" id="empty">이 언어로 쓸 수 있는 앱은 아직 없어요. 다른 언어를 골라 보세요.</p>
 <article class="app next"><div><div class="plus">+</div><b>다음 앱을 만들고 있어요</b>새 앱이 나오면 여기에 바로 추가돼요.<br>이 페이지를 즐겨찾기 해 두세요.</div></article>
 </main>
 <section class="howto"><details><summary>휴대폰에 APK 설치가 처음이세요?</summary>
