@@ -1,0 +1,7 @@
+# NovaWorks 다운로드 사이트 (#O1209-005·#O1209-006, 2026-12-09)
+- 주소(예정): https://inhyeuk.github.io/novaworks/  — GitHub Pages(공개 저장소 inhyeuk/novaworks, 무료)
+- 목적(사장님 12-09): 레디포트·미라고·워키·WordPeek 와 앞으로 만들 **모든 앱**(PC·휴대폰)을 내려받는 한곳. 링크는 이미지형(대표 포스터 + 플랫폼 아이콘 버튼)으로 누르고 싶게.
+- 새 앱 추가: `apps.json` 에 한 칸 + `img/<id>-cover.jpg`(1140x600 포스터) + `img/<id>-icon.png`(128) → `python build.py` → index.html 다시 생성. index.html 을 손으로 고치지 말 것.
+- 내려받기 주소는 GitHub Releases `latest/download/…` 고정 주소 — 새 버전을 올려도 사이트는 안 고쳐도 됨.
+- WordPeek 스토어 주소가 나오면 apps.json 의 wp-chrome·wp-edge 버튼에 url 넣고 soon 지우기.
+- 공개(첫 게시·저장소 만들기)는 사장님 승인권 T2612096088af — 실행은 [공통표준].

@@ -1,0 +1,166 @@
+"""NovaWorks 내려받기 사이트 만들기: apps.json → index.html.
+새 앱 추가: apps.json 에 한 칸 + img/<id>-cover.jpg(1140x600) + img/<id>-icon.png(128) → python build.py
+"""
+import html
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+E = html.escape
+
+# 단순화한 플랫폼 아이콘(흰색 한 색)
+ICON = {
+    "windows": '<svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>',
+    "android": '<svg viewBox="0 0 24 24"><path d="M6 9h12v8a1 1 0 0 1-1 1h-1v3a1.3 1.3 0 0 1-2.6 0v-3h-2.8v3a1.3 1.3 0 0 1-2.6 0v-3H7a1 1 0 0 1-1-1zM3.7 9.2a1.3 1.3 0 0 1 2.6 0v5.6a1.3 1.3 0 0 1-2.6 0zm14 0a1.3 1.3 0 0 1 2.6 0v5.6a1.3 1.3 0 0 1-2.6 0zM6.2 8a6 6 0 0 1 3-4.6L8.2 1.8l.6-.4 1.1 1.7a6.2 6.2 0 0 1 4.2 0l1.1-1.7.6.4-1 1.6A6 6 0 0 1 17.8 8zM9.5 5.4a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4zm5 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4z"/></svg>',
+    "play": '<svg viewBox="0 0 24 24"><path d="M4 2.6 13.6 12 4 21.4a1.4 1.4 0 0 1-.6-1.2V3.8c0-.5.2-.9.6-1.2zm10.6 8.4 2.6-2.6 3.2 1.8c1 .6 1 1.9 0 2.4l-3.2 1.9-2.6-2.6zM5.3 2l10.4 6-2.1 2.1zm8.3 11.9 2.1 2.1L5.3 22z"/></svg>',
+    "chrome": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 2a10 10 0 0 1 8.7 5H12a5 5 0 0 0-4.8 3.6L4.3 5.6A10 10 0 0 1 12 2zM3.5 7.1l4.4 7.4a5 5 0 0 0 5.2 2.4l-2.9 5A10 10 0 0 1 3.5 7.1zM21.4 8.6A10 10 0 0 1 12.3 22l4.4-7.5A5 5 0 0 0 16.4 8.6z"/></svg>',
+    "edge": '<svg viewBox="0 0 24 24"><path d="M21.5 13.5c0-5.4-4.1-9.6-9.6-9.6C6.4 3.9 2.6 8 2.5 12.3c1.3-3 4.4-4.7 7.7-4.7 4 0 6.9 2.5 6.9 5.6 0 1.3-.9 2-2.1 2-1.6 0-1.4-.9-1.4-1.7 0-1.9-1.8-3.6-4.3-3.6-3 0-5.6 2.4-5.6 5.6C3.7 20 7.6 22 11.2 22c-1.9-.9-3.3-2.7-3.3-4.8 0-1.6 1.1-3 2.7-3.1-.2.3-.3.8-.3 1.2 0 2.9 3.2 4.8 6.4 4.8 2.5 0 4.8-2.6 4.8-6.6z"/></svg>',
+    "web": '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15 15 0 0 0-1.3-4 8 8 0 0 1 4.3 4zM12 4c.8 1.2 1.5 2.6 1.9 4h-3.8c.4-1.4 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4zm.8 2h3a15 15 0 0 0 1.3 4 8 8 0 0 1-4.3-4zm3-8h-3a8 8 0 0 1 4.3-4 15 15 0 0 0-1.3 4zM12 20c-.8-1.2-1.5-2.6-1.9-4h3.8c-.4 1.4-1.1 2.8-1.9 4zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4zm.3 6a15 15 0 0 0 1.3-4h3a8 8 0 0 1-4.3 4zm1.7-6a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4z"/></svg>',
+    "zip": '<svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3 1.4 1.4L12 17.4l-5.7-5.7 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM4 19h16v2H4z"/></svg>',
+    "appstore": '<svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.7 4.7 0 0 0-3.7-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8 2.2-1.3 3-2.5a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.5-4.2zM14 5.1A4.3 4.3 0 0 0 15 2a4.4 4.4 0 0 0-2.9 1.5 4 4 0 0 0-1 3 3.6 3.6 0 0 0 2.9-1.4z"/></svg>',
+}
+ICON["mac"] = ICON["appstore"]
+DEVICE = {"windows": "pc", "zip": "pc", "chrome": "pc", "edge": "pc", "mac": "pc",
+          "android": "android", "play": "android", "appstore": "ios", "web": "any"}
+FILTERS = [("all", "전체"), ("pc", "PC"), ("mobile", "휴대폰"), ("browser", "브라우저 확장")]
+
+
+def button(b):
+    kind = b["kind"]
+    attrs = f' data-dev="{DEVICE.get(kind, "any")}"'
+    if b.get("id"):
+        attrs += f' id="{E(b["id"])}"'
+    inner = (f'<span class="bi">{ICON.get(kind, ICON["zip"])}</span>'
+             f'<span class="bt"><small>{E(b.get("top", ""))}</small><b>{E(b["label"])}</b></span>')
+    if b.get("soon") or not b.get("url"):
+        return f'<span class="dl soon k-{kind}"{attrs}>{inner}</span>'
+    url = b["url"]
+    ext = ' target="_blank" rel="noopener"' if url.startswith("http") and not url.endswith((".exe", ".apk", ".zip")) else ""
+    return f'<a class="dl k-{kind}" href="{E(url)}"{ext}{attrs}>{inner}</a>'
+
+
+def card(a):
+    main = next((b for b in a["buttons"] if b.get("url") and not b.get("soon")), None)
+    cover = f'<img src="img/{a["id"]}-cover.jpg" alt="{E(a["name"])} 화면" loading="lazy">'
+    cover = (f'<a class="cover" href="{E(main["url"])}" aria-label="{E(a["name"])} 받기">{cover}'
+             f'<span class="play">지금 받기 →</span></a>') if main else f'<div class="cover">{cover}</div>'
+    badges = "".join(f'<span class="tag">{E(t)}</span>' for t in a.get("badges", []))
+    links = " · ".join(f'<a href="{E(l["url"])}">{E(l["label"])}</a>' for l in a.get("links", []))
+    return f'''<article class="app" id="{a["id"]}" data-plat="{" ".join(a["platforms"])}" style="--c:{a.get("color", "#334155")}">
+ {cover}
+ <div class="body">
+  <div class="head"><img class="ic" src="img/{a["id"]}-icon.png" alt=""><div><h2>{E(a["name"])}</h2><div class="tags">{badges}</div></div></div>
+  <p class="tl">{E(a["tagline"])}</p>
+  <p class="desc">{E(a["desc"])}</p>
+  <div class="btns">{"".join(button(b) for b in a["buttons"])}</div>
+  {f'<p class="links">{links}</p>' if links else ""}
+ </div>
+</article>'''
+
+
+CSS = """
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif;background:#0b1020;color:#e8ecf6}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;padding:64px 20px 56px;text-align:center;
+ background:radial-gradient(1200px 500px at 15% -10%,#6d28d9 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#0ea5e9 0,transparent 55%),#0b1020}
+.hero .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.5px;opacity:.95}
+.hero .logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#38bdf8);display:inline-block;box-shadow:0 6px 20px #38bdf866}
+.hero h1{margin:18px 0 8px;font-size:clamp(28px,5vw,46px);line-height:1.25;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#c4b5fd,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 auto;max-width:620px;color:#c3cbe0}
+.chips{margin-top:22px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chips button{font:inherit;font-size:14px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;padding:7px 16px;border-radius:999px;cursor:pointer}
+.chips button.on{background:#fff;color:#0b1020;font-weight:700}
+.mine{margin-top:14px;font-size:13px;color:#9fb0d0}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:22px}
+.app{background:#121a2f;border:1px solid #ffffff14;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.app:hover{transform:translateY(-4px);box-shadow:0 18px 40px -12px var(--c)}
+.app.hide{display:none}
+.cover{position:relative;display:block;aspect-ratio:1140/600;overflow:hidden;background:var(--c)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.app:hover .cover img{transform:scale(1.05)}
+.cover .play{position:absolute;right:14px;bottom:14px;background:#000a;backdrop-filter:blur(6px);color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s;text-decoration:none}
+.app:hover .cover .play,.cover:focus .play{opacity:1;transform:none}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.head{display:flex;gap:12px;align-items:center}
+.ic{width:52px;height:52px;border-radius:14px;flex:none;box-shadow:0 4px 14px #0006;background:#fff}
+.head h2{margin:0;font-size:20px;line-height:1.3}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:6px;background:#ffffff14;color:#cbd5e1}
+.tl{margin:14px 0 4px;font-weight:700;font-size:17px;color:#fff}
+.desc{margin:0 0 14px;color:#a9b4cc;font-size:14.5px;flex:1}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.dl{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 11px;border-radius:12px;text-decoration:none;color:#fff;
+ background:#000;border:1px solid #ffffff40;min-width:150px;transition:transform .15s,background .15s,box-shadow .15s}
+.dl:hover{transform:translateY(-2px);box-shadow:0 8px 18px -6px var(--c);border-color:#fff}
+.dl .bi svg{width:24px;height:24px;fill:#fff;display:block}
+.dl .bt{display:flex;flex-direction:column;line-height:1.15}
+.dl small{font-size:11px;opacity:.8}.dl b{font-size:15.5px;white-space:nowrap}
+.k-windows{background:linear-gradient(135deg,#0067c0,#0a84ff)}
+.k-android{background:linear-gradient(135deg,#167c3a,#3ddc84)}.k-android .bt,.k-android svg{color:#fff}
+.k-play{background:#000}.k-play svg{fill:url(#g)}
+.k-web{background:#ffffff10}
+.k-zip{background:#ffffff10}
+.dl.soon{opacity:.55;cursor:default;border-style:dashed}.dl.soon:hover{transform:none;box-shadow:none}
+.dl.pick{outline:3px solid #facc15;outline-offset:2px}
+.dl.pick::after{content:"내 기기";font-size:10.5px;font-weight:700;background:#facc15;color:#111;border-radius:5px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.links{margin:12px 0 0;font-size:13px;color:#8d9abb}
+.next{border:2px dashed #ffffff26;background:transparent;align-items:center;justify-content:center;text-align:center;padding:30px;min-height:260px;color:#8d9abb}
+.next b{display:block;font-size:19px;color:#e2e8f0;margin:8px 0 4px}.next .plus{font-size:42px;line-height:1;color:#a78bfa}
+.howto{max-width:1180px;margin:0 auto 10px;padding:0 16px;color:#8d9abb;font-size:13.5px}
+.howto details{background:#121a2f;border:1px solid #ffffff14;border-radius:14px;padding:12px 16px}
+.howto summary{cursor:pointer;color:#cbd5e1;font-weight:700}
+footer{text-align:center;color:#6b7896;font-size:13px;padding:24px 16px 40px}
+@media(max-width:420px){main{grid-template-columns:1fr}.dl{min-width:0;flex:1 1 140px}}
+"""
+
+JS = """
+const ua=navigator.userAgent;const dev=/Android/i.test(ua)?'android':/iPhone|iPad/i.test(ua)?'ios':'pc';
+document.querySelectorAll('.dl[data-dev="'+dev+'"]:not(.soon)').forEach(e=>e.classList.add('pick'));
+const name={pc:'PC',android:'안드로이드 휴대폰',ios:'아이폰'}[dev];
+document.getElementById('mine').textContent='지금 쓰시는 기기('+name+')에 맞는 버튼에 노란 테두리를 표시했어요.';
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));
+ const f=b.dataset.f;document.querySelectorAll('.app[data-plat]').forEach(a=>a.classList.toggle('hide',f!=='all'&&!a.dataset.plat.split(' ').includes(f)));
+});
+"""
+
+
+def build():
+    apps = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))["apps"]
+    chips = "".join(f'<button data-f="{k}"{" class=on" if k == "all" else ""}>{v}</button>' for k, v in FILTERS)
+    cards = "\n".join(card(a) for a in apps)
+    page = f'''<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaWorks — 프로그램 내려받기</title>
+<meta name="description" content="NovaWorks 가 만든 앱을 PC·휴대폰용 모두 한곳에서 무료로 내려받으세요.">
+<meta property="og:title" content="NovaWorks — 프로그램 내려받기">
+<meta property="og:description" content="레디포트·Mirago·워키·WordPeek — PC·휴대폰용 앱을 한곳에서.">
+<meta property="og:image" content="img/walkie-cover.jpg">
+<style>{CSS}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d7fe"/><stop offset=".5" stop-color="#ffce00"/><stop offset="1" stop-color="#ff3a44"/></linearGradient></svg>
+<header class="hero">
+ <div class="logo"><i></i>NovaWorks</div>
+ <h1>생활을 조금 더 편하게,<br><em>우리가 만든 앱을 한곳에서</em></h1>
+ <p>PC용·휴대폰용 모두 여기서 무료로 받으세요. 새 앱이 나오면 이 페이지에 가장 먼저 올라와요.</p>
+ <div class="chips">{chips}</div>
+ <div class="mine" id="mine"></div>
+</header>
+<main>
+{cards}
+<article class="app next"><div><div class="plus">+</div><b>다음 앱을 만들고 있어요</b>새 앱이 나오면 여기에 바로 추가돼요.<br>이 페이지를 즐겨찾기 해 두세요.</div></article>
+</main>
+<section class="howto"><details><summary>휴대폰에 APK 설치가 처음이세요?</summary>
+<p>① 'Android APK' 버튼을 눌러 내려받기 → ② 알림창에서 파일 열기 → ③ '이 출처 허용'을 한 번 켜고 설치. Google Play 앱(레디포트)은 Play 스토어에서 바로 설치돼요.</p>
+<p>PC용(Windows)은 내려받은 설치 파일을 두 번 누르면 돼요. 'Windows의 PC 보호' 창이 뜨면 '추가 정보 → 실행'을 누르세요.</p></details></section>
+<footer>© NovaWorks · 문의는 각 앱 안의 '의견 보내기'를 이용해 주세요.</footer>
+<script>{JS}</script>
+</body></html>
+'''
+    (ROOT / "index.html").write_text(page, encoding="utf-8")
+    print("index.html", len(page), "bytes,", len(apps), "apps")
+
+
+if __name__ == "__main__":
+    build()

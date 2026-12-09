@@ -1,0 +1,144 @@
+{
+ "_설명": "NovaWorks 내려받기 사이트 목록. 새 앱이 생기면 여기 한 칸 추가 → python build.py → index.html 다시 만들어짐. platforms: pc·mobile·browser. btn.kind: windows·android·play·chrome·edge·web·zip·appstore·mac. soon=true 면 '준비 중' 표시(누르지 않음).",
+ "apps": [
+  {
+   "id": "readyport",
+   "name": "레디포트",
+   "tagline": "해외여행 떠나기 전엔, 레디포트",
+   "desc": "입국 신고서 칸은 앱이 채우고, 제출만 직접 눌러요. 여권 정보는 내 휴대폰에만 두고, 나라별 준비물도 날짜별로 챙겨 드려요.",
+   "color": "#1e3a8a",
+   "platforms": [
+    "mobile"
+   ],
+   "badges": [
+    "무료",
+    "안드로이드"
+   ],
+   "buttons": [
+    {
+     "kind": "play",
+     "top": "다운로드하기",
+     "label": "Google Play",
+     "url": "https://play.google.com/store/apps/details?id=com.readyport"
+    }
+   ]
+  },
+  {
+   "id": "mirago",
+   "name": "Mirago 미라고",
+   "tagline": "AI 가 만든 드라마, 장르별로 한눈에",
+   "desc": "유튜브에 올라온 AI 영상 작품을 드라마처럼 회차별·장르별로 모아 보여 줘요. 새 회차는 자동으로 올라와요.",
+   "color": "#7c2d12",
+   "platforms": [
+    "pc",
+    "mobile"
+   ],
+   "badges": [
+    "무료",
+    "PC",
+    "안드로이드"
+   ],
+   "buttons": [
+    {
+     "kind": "windows",
+     "top": "PC용 설치",
+     "label": "Windows",
+     "url": "https://github.com/inhyeuk/mirago/releases/latest/download/MiragoSetup.exe"
+    },
+    {
+     "kind": "android",
+     "top": "휴대폰용 설치",
+     "label": "Android APK",
+     "url": "https://github.com/inhyeuk/mirago/releases/latest/download/Mirago-android.apk"
+    },
+    {
+     "kind": "web",
+     "top": "설치 없이",
+     "label": "웹에서 바로 보기",
+     "url": "https://inhyeuk.github.io/mirago/"
+    }
+   ]
+  },
+  {
+   "id": "walkie",
+   "name": "워키 Walkie Board",
+   "tagline": "말하면서, 같은 판에 바로 그리는 공간",
+   "desc": "여럿이 통화하면서 한 보드에 함께 쓰고 그려요. 회의·공부·기획에 딱. 2026년 말까지 무료 베타예요.",
+   "color": "#4338ca",
+   "platforms": [
+    "pc",
+    "mobile"
+   ],
+   "badges": [
+    "무료 베타",
+    "PC",
+    "안드로이드"
+   ],
+   "buttons": [
+    {
+     "kind": "windows",
+     "top": "PC용 설치",
+     "label": "Windows",
+     "url": "https://github.com/inhyeuk/walkie-releases/releases/latest/download/WalkieSetup.exe"
+    },
+    {
+     "kind": "android",
+     "top": "휴대폰용 설치",
+     "label": "Android APK",
+     "url": "https://github.com/inhyeuk/walkie-releases/releases/latest/download/Walkie-android.apk"
+    },
+    {
+     "kind": "web",
+     "top": "더 알아보기",
+     "label": "소개 페이지",
+     "url": "https://inhyeuk.github.io/walkie-releases/"
+    }
+   ]
+  },
+  {
+   "id": "wordpeek",
+   "name": "WordPeek 단어 뜻 카드",
+   "tagline": "영어 단어에 마우스만 올리면 한글 뜻이 쏙",
+   "desc": "웹페이지를 읽다가 모르는 단어에 마우스를 올리면 뜻 카드가 떠요. 가입 없이 무료.",
+   "color": "#0f766e",
+   "platforms": [
+    "pc",
+    "browser"
+   ],
+   "badges": [
+    "무료",
+    "크롬·엣지 확장"
+   ],
+   "buttons": [
+    {
+     "kind": "chrome",
+     "top": "Chrome 웹 스토어",
+     "label": "심사 중",
+     "url": "",
+     "soon": true,
+     "id": "wp-chrome"
+    },
+    {
+     "kind": "edge",
+     "top": "Edge 추가 기능",
+     "label": "심사 중",
+     "url": "",
+     "soon": true,
+     "id": "wp-edge"
+    },
+    {
+     "kind": "zip",
+     "top": "직접 설치 파일",
+     "label": "ZIP 내려받기",
+     "url": "wordpeek/WordPeek-0.3.1.zip"
+    }
+   ],
+   "links": [
+    {
+     "label": "개인정보 처리방침",
+     "url": "wordpeek/privacy.html"
+    }
+   ]
+  }
+ ]
+}
