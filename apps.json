@@ -42,6 +42,23 @@
       }
      ],
      "cover": "img/readyport-cover-en.jpg"
+    },
+    "fr": {
+     "name": "ReadyPort",
+     "tagline": "Remplissez vos cartes d'arrivée avant de partir",
+     "desc": "L'appli remplit les champs de votre carte d'arrivée ; il ne vous reste qu'à appuyer sur « Envoyer ». Vos données de passeport restent uniquement sur votre téléphone, et elle vous indique quoi préparer pour chaque pays, jour par jour.",
+     "badges": [
+      "Gratuit",
+      "Android"
+     ],
+     "lang_note": "L'appli est en coréen pour l'instant (version française en cours)",
+     "buttons": [
+      {
+       "top": "Disponible sur",
+       "label": "Google Play"
+      }
+     ],
+     "cover": "img/readyport-cover-fr.jpg"
     }
    }
   },
@@ -110,6 +127,32 @@
       }
      ],
      "cover": "img/mirago-cover-en.jpg"
+    },
+    "fr": {
+     "name": "Mirago",
+     "tagline": "Des séries créées par l'IA, classées par genre",
+     "desc": "Mirago rassemble les séries vidéo créées par IA publiées sur YouTube et les présente comme des séries télé, par épisode et par genre. Les nouveaux épisodes s'ajoutent automatiquement.",
+     "badges": [
+      "Gratuit",
+      "PC",
+      "Android"
+     ],
+     "lang_note": "L'appli est en coréen pour l'instant (version française en cours). La plupart des séries sont en coréen, certaines en anglais.",
+     "buttons": [
+      {
+       "top": "Pour PC",
+       "label": "Windows"
+      },
+      {
+       "top": "Pour mobile",
+       "label": "Android APK"
+      },
+      {
+       "top": "Sans installation",
+       "label": "Regarder sur le web"
+      }
+     ],
+     "cover": "img/mirago-cover-fr.jpg"
     }
    }
   },
@@ -285,6 +328,34 @@
       "Privacy policy"
      ],
      "cover": "img/wordpeek-cover-en.jpg"
+    },
+    "fr": {
+     "name": "WordPeek",
+     "tagline": "Survolez un mot anglais pour voir son sens en coréen",
+     "desc": "Vous lisez une page web et un mot vous bloque ? Survolez-le : une fiche apparaît avec son sens en coréen. Conçu pour les coréanophones qui lisent l'anglais. Gratuit, sans inscription.",
+     "badges": [
+      "Gratuit",
+      "Extension Chrome · Edge"
+     ],
+     "lang_note": "Les définitions et l'interface sont en coréen (interface française en cours)",
+     "buttons": [
+      {
+       "top": "Chrome Web Store",
+       "label": "En cours d'examen"
+      },
+      {
+       "top": "Modules Edge",
+       "label": "En cours d'examen"
+      },
+      {
+       "top": "Fichier d'installation",
+       "label": "Télécharger le ZIP"
+      }
+     ],
+     "links": [
+      "Politique de confidentialité"
+     ],
+     "cover": "img/wordpeek-cover-fr.jpg"
     }
    }
   }

@@ -59,6 +59,16 @@ REMAKE = {
  ("wordpeek", "en"): {"split": 520, "h": "Hover a word,<br>see it in Korean", "fs": 50, "s": ["English web pages made easy for Korean speakers"],
                       "p": ["Free", "Chrome · Edge"]},
 }
+RP_NAMES_FR = ["Thaïlande", "Japon", "Singapour", "Malaisie", "Indonésie", "Taïwan", "Chine", "Philippines", "Viêt Nam"]
+REMAKE.update({
+ ("readyport", "fr"): {"split": 600, "h": "L'appli remplit votre<br>carte d'arrivée. Il ne<br>reste qu'à l'envoyer.", "fs": 40, "title": "ReadyPort",
+                       "s": ["Passeport gardé sur ce téléphone · Hors ligne", "Sans lien avec un organisme public"], "p": [],
+                       "labels": [(x + 6, y + 108, 132, 38, n) for (x, y), n in zip(RP_TILES, RP_NAMES_FR)]},
+ ("mirago", "fr"): {"split": 760, "h": "Des séries créées par<br>l'IA, classées par genre", "fs": 48,
+                    "s": ["Nouveaux épisodes ajoutés automatiquement"], "p": ["Gratuit", "PC · Android"]},
+ ("wordpeek", "fr"): {"split": 520, "h": "Survolez un mot,<br>lisez-le en coréen", "fs": 46,
+                      "s": ["L'anglais sur le web, plus facile pour les coréanophones"], "p": ["Gratuit", "Chrome · Edge"]},
+})
 RHTML = """<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}html,body{width:1140px;height:600px;overflow:hidden}
 body{font-family:"Segoe UI",sans-serif;color:#fff;background:url({bg}) no-repeat 0 0/1140px 600px;position:relative}
