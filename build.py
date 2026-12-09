@@ -23,18 +23,54 @@ ICON["mac"] = ICON["appstore"]
 DEVICE = {"windows": "pc", "zip": "pc", "chrome": "pc", "edge": "pc", "mac": "pc",
           "android": "android", "play": "android", "appstore": "ios", "web": "any"}
 FILTERS = [("all", "전체"), ("pc", "PC"), ("mobile", "휴대폰"), ("browser", "브라우저 확장")]
+# 페이지 글자(언어별). 앱 글자는 apps.json 각 앱 "i18n": {"en": {...}} — 없으면 한국어 그대로.
+PAGE = {
+ "ko": {"title": "NovaWorks — 프로그램 내려받기", "h1a": "생활을 조금 더 편하게,", "h1b": "우리가 만든 앱을 한곳에서",
+        "lead": "PC용·휴대폰용 모두 여기서 무료로 받으세요. 새 앱이 나오면 이 페이지에 가장 먼저 올라와요.",
+        "f_all": "전체", "f_pc": "PC", "f_mobile": "휴대폰", "f_browser": "브라우저 확장",
+        "mine": "지금 쓰시는 기기({dev})에 맞는 버튼에 노란 테두리를 표시했어요.", "d_pc": "PC", "d_android": "안드로이드 휴대폰", "d_ios": "아이폰",
+        "minetag": "내 기기", "play": "지금 받기 →", "uselang": "🌐 사용 언어", "shot": "화면", "get": "받기",
+        "empty": "이 언어로 쓸 수 있는 앱은 아직 없어요. 다른 언어를 골라 보세요.",
+        "next_b": "다음 앱을 만들고 있어요", "next_t": "새 앱이 나오면 여기에 바로 추가돼요.<br>이 페이지를 즐겨찾기 해 두세요.",
+        "howto_s": "휴대폰에 APK 설치가 처음이세요?",
+        "howto_1": "① 'Android APK' 버튼을 눌러 내려받기 → ② 알림창에서 파일 열기 → ③ '이 출처 허용'을 한 번 켜고 설치. Google Play 앱(레디포트)은 Play 스토어에서 바로 설치돼요.",
+        "howto_2": "PC용(Windows)은 내려받은 설치 파일을 두 번 누르면 돼요. 'Windows의 PC 보호' 창이 뜨면 '추가 정보 → 실행'을 누르세요.",
+        "footer": "© NovaWorks · 문의는 각 앱 안의 '의견 보내기'를 이용해 주세요."},
+ "en": {"title": "NovaWorks — Downloads", "h1a": "Everyday life, a little easier.", "h1b": "All our apps in one place",
+        "lead": "Get our apps for PC and phone here, free. New apps show up on this page first.",
+        "f_all": "All", "f_pc": "PC", "f_mobile": "Phone", "f_browser": "Browser extension",
+        "mine": "Buttons for your device ({dev}) have a yellow outline.", "d_pc": "PC", "d_android": "Android phone", "d_ios": "iPhone",
+        "minetag": "My device", "play": "Get it now →", "uselang": "🌐 Languages", "shot": "screen", "get": "Get",
+        "empty": "No apps in this language yet. Try another language.",
+        "next_b": "More apps are on the way", "next_t": "New apps will appear here right away.<br>Bookmark this page.",
+        "howto_s": "First time installing an APK on your phone?",
+        "howto_1": "① Tap 'Android APK' to download → ② open the file from the notification → ③ turn on 'Allow from this source' once, then install.",
+        "howto_2": "For PC (Windows), double-click the downloaded installer. If 'Windows protected your PC' appears, click 'More info → Run anyway'.",
+        "footer": "© NovaWorks · For questions, use 'Send feedback' inside each app."},
+ "fr": {"title": "NovaWorks — Téléchargements", "h1a": "Un quotidien un peu plus simple,", "h1b": "toutes nos applis au même endroit",
+        "lead": "Téléchargez gratuitement nos applis pour PC et mobile. Les nouvelles applis arrivent ici en premier.",
+        "f_all": "Toutes", "f_pc": "PC", "f_mobile": "Mobile", "f_browser": "Extension de navigateur",
+        "mine": "Les boutons adaptés à votre appareil ({dev}) sont entourés en jaune.", "d_pc": "PC", "d_android": "téléphone Android", "d_ios": "iPhone",
+        "minetag": "Mon appareil", "play": "Télécharger →", "uselang": "🌐 Langues", "shot": "écran", "get": "Télécharger",
+        "empty": "Aucune appli dans cette langue pour le moment. Choisissez une autre langue.",
+        "next_b": "D'autres applis arrivent", "next_t": "Les nouvelles applis apparaîtront ici.<br>Ajoutez cette page à vos favoris.",
+        "howto_s": "Première installation d'un APK sur votre téléphone ?",
+        "howto_1": "① Touchez 'Android APK' pour télécharger → ② ouvrez le fichier depuis la notification → ③ activez une fois 'Autoriser cette source', puis installez.",
+        "howto_2": "Sur PC (Windows), double-cliquez sur le programme d'installation. Si « Windows a protégé votre ordinateur » s'affiche, cliquez sur « Informations complémentaires → Exécuter quand même ».",
+        "footer": "© NovaWorks · Pour toute question, utilisez « Envoyer un avis » dans chaque appli."},
+}
 # 언어 이름은 그 나라 말로(고르는 사람이 알아보게). 새 언어는 여기 한 줄 + apps.json langs 에 코드.
 LANG_NAME = {"ko": "한국어", "en": "English", "ja": "日本語", "zh": "中文", "vi": "Tiếng Việt", "th": "ไทย",
              "es": "Español", "fr": "Français", "de": "Deutsch", "id": "Bahasa Indonesia"}
 
 
-def button(b):
+def button(b, key=""):
     kind = b["kind"]
     attrs = f' data-dev="{DEVICE.get(kind, "any")}"'
     if b.get("id"):
         attrs += f' id="{E(b["id"])}"'
     inner = (f'<span class="bi">{ICON.get(kind, ICON["zip"])}</span>'
-             f'<span class="bt"><small>{E(b.get("top", ""))}</small><b>{E(b["label"])}</b></span>')
+             f'<span class="bt"><small data-k="{key}.top">{E(b.get("top", ""))}</small><b data-k="{key}.label">{E(b["label"])}</b></span>')
     if b.get("soon") or not b.get("url"):
         return f'<span class="dl soon k-{kind}"{attrs}>{inner}</span>'
     url = b["url"]
@@ -43,26 +79,47 @@ def button(b):
 
 
 def card(a):
+    i = a["id"]
     main = next((b for b in a["buttons"] if b.get("url") and not b.get("soon")), None)
-    cover = f'<img src="img/{a["id"]}-cover.jpg" alt="{E(a["name"])} 화면" loading="lazy">'
-    cover = (f'<a class="cover" href="{E(main["url"])}" aria-label="{E(a["name"])} 받기">{cover}'
-             f'<span class="play">지금 받기 →</span></a>') if main else f'<div class="cover">{cover}</div>'
+    cover = f'<img src="img/{i}-cover.jpg" alt="{E(a["name"])}" loading="lazy">'
+    cover = (f'<a class="cover" href="{E(main["url"])}" aria-label="{E(a["name"])}">{cover}'
+             f'<span class="play" data-t="play">지금 받기 →</span></a>') if main else f'<div class="cover">{cover}</div>'
     badges = "".join(f'<span class="tag">{E(t)}</span>' for t in a.get("badges", []))
-    links = " · ".join(f'<a href="{E(l["url"])}">{E(l["label"])}</a>' for l in a.get("links", []))
+    links = " · ".join(f'<a href="{E(l["url"])}" data-k="{i}.l{n}">{E(l["label"])}</a>' for n, l in enumerate(a.get("links", [])))
     codes = a.get("langs", ["ko"])
     langs = "".join(f'<span>{E(LANG_NAME.get(k, k))}</span>' for k in codes)
-    note = f'<small>{E(a["lang_note"])}</small>' if a.get("lang_note") else ""
-    return f'''<article class="app" id="{a["id"]}" data-plat="{" ".join(a["platforms"])}" data-lang="{" ".join(codes)}" style="--c:{a.get("color", "#334155")}">
+    note = f'<small data-k="{i}.lang_note">{E(a["lang_note"])}</small>' if a.get("lang_note") else ""
+    btns = "".join(button(b, f"{i}.b{n}") for n, b in enumerate(a["buttons"]))
+    return f'''<article class="app" id="{i}" data-plat="{" ".join(a["platforms"])}" data-lang="{" ".join(codes)}" style="--c:{a.get("color", "#334155")}">
  {cover}
  <div class="body">
-  <div class="head"><img class="ic" src="img/{a["id"]}-icon.png" alt=""><div><h2>{E(a["name"])}</h2><div class="tags">{badges}</div></div></div>
-  <p class="tl">{E(a["tagline"])}</p>
-  <p class="desc">{E(a["desc"])}</p>
-  <p class="langs" aria-label="사용 가능한 언어"><b>🌐 사용 언어</b>{langs}{note}</p>
-  <div class="btns">{"".join(button(b) for b in a["buttons"])}</div>
+  <div class="head"><img class="ic" src="img/{i}-icon.png" alt=""><div><h2 data-k="{i}.name">{E(a["name"])}</h2><div class="tags" data-k="{i}.badges">{badges}</div></div></div>
+  <p class="tl" data-k="{i}.tagline">{E(a["tagline"])}</p>
+  <p class="desc" data-k="{i}.desc">{E(a["desc"])}</p>
+  <p class="langs"><b data-t="uselang">🌐 사용 언어</b>{langs}{note}</p>
+  <div class="btns">{btns}</div>
   {f'<p class="links">{links}</p>' if links else ""}
  </div>
 </article>'''
+
+
+def app_texts(a, lang):
+    """앱 글자 사전(평평한 key→글). 번역이 없으면 한국어."""
+    tr = (a.get("i18n") or {}).get(lang, {}) if lang != "ko" else {}
+    i, out = a["id"], {}
+    for f in ("name", "tagline", "desc", "lang_note"):
+        if a.get(f):
+            out[f"{i}.{f}"] = tr.get(f, a[f])
+    out[f"{i}.badges"] = tr.get("badges", a.get("badges", []))
+    tb = tr.get("buttons", [])
+    for n, b in enumerate(a["buttons"]):
+        t = tb[n] if n < len(tb) else {}
+        out[f"{i}.b{n}.top"] = t.get("top", b.get("top", ""))
+        out[f"{i}.b{n}.label"] = t.get("label", b["label"])
+    tl = tr.get("links", [])
+    for n, l in enumerate(a.get("links", [])):
+        out[f"{i}.l{n}"] = tl[n] if n < len(tl) else l["label"]
+    return out
 
 
 CSS = """
@@ -111,7 +168,7 @@ main{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-tem
 .k-zip{background:#ffffff10}
 .dl.soon{opacity:.55;cursor:default;border-style:dashed}.dl.soon:hover{transform:none;box-shadow:none}
 .dl.pick{outline:3px solid #facc15;outline-offset:2px}
-.dl.pick::after{content:"내 기기";font-size:10.5px;font-weight:700;background:#facc15;color:#111;border-radius:5px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.dl.pick::after{content:var(--mine,"내 기기");font-size:10.5px;font-weight:700;background:#facc15;color:#111;border-radius:5px;padding:0 5px;margin-left:4px;white-space:nowrap}
 .links{margin:12px 0 0;font-size:13px;color:#8d9abb}
 .langs{margin:-4px 0 14px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px;color:#8d9abb}
 .langs b{color:#cbd5e1;font-weight:700;margin-right:2px}
@@ -135,24 +192,33 @@ footer{text-align:center;color:#6b7896;font-size:13px;padding:24px 16px 40px}
 JS = """
 const ua=navigator.userAgent;const dev=/Android/i.test(ua)?'android':/iPhone|iPad/i.test(ua)?'ios':'pc';
 document.querySelectorAll('.dl[data-dev="'+dev+'"]:not(.soon)').forEach(e=>e.classList.add('pick'));
-const name={pc:'PC',android:'안드로이드 휴대폰',ios:'아이폰'}[dev];
-document.getElementById('mine').textContent='지금 쓰시는 기기('+name+')에 맞는 버튼에 노란 테두리를 표시했어요.';
+const D=JSON.parse(document.getElementById('i18n').textContent);
 let plat='all';const sel=document.getElementById('lang');
-function apply(){const L=sel.value;let n=0;
- document.querySelectorAll('.app[data-plat]').forEach(a=>{const ok=(plat==='all'||a.dataset.plat.split(' ').includes(plat))&&(L==='all'||a.dataset.lang.split(' ').includes(L));a.classList.toggle('hide',!ok);if(ok)n++;});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function apply(){const L=sel.value,P=D.page[L],A=D.apps[L];let n=0;
+ document.documentElement.lang=L;document.title=P.title;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=P[e.dataset.t];if(v!=null)e.innerHTML=v;});
+ document.getElementById('mine').textContent=P.mine.replace('{dev}',P['d_'+dev]);
+ document.body.style.setProperty('--mine',JSON.stringify(P.minetag));
+ document.querySelectorAll('[data-k]').forEach(e=>{const v=A[e.dataset.k];if(v==null)return;
+  if(Array.isArray(v))e.innerHTML=v.map(t=>'<span class="tag">'+esc(t)+'</span>').join('');else e.textContent=v;});
+ document.querySelectorAll('.app[data-plat]').forEach(a=>{const ok=(plat==='all'||a.dataset.plat.split(' ').includes(plat))&&a.dataset.lang.split(' ').includes(L);
+  a.classList.toggle('hide',!ok);if(ok)n++;const h=a.querySelector('h2').textContent;const cv=a.querySelector('.cover');
+  if(cv){cv.setAttribute('aria-label',h);cv.querySelector('img').alt=h+' '+P.shot;}});
  document.getElementById('empty').classList.toggle('show',n===0);
  try{localStorage.setItem('nw-lang',L)}catch(e){}}
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));plat=b.dataset.f;apply();});
 sel.onchange=apply;
-try{const s=localStorage.getItem('nw-lang');if(s&&[...sel.options].some(o=>o.value===s))sel.value=s;}catch(e){}
-apply();
+let pick=null;try{pick=localStorage.getItem('nw-lang')}catch(e){}
+if(!pick||!D.page[pick]){const b=(navigator.languages||[navigator.language||'ko']).map(x=>x.slice(0,2).toLowerCase()).find(x=>D.page[x]);pick=b||'ko';}
+sel.value=pick;apply();
 """
 
 
 def build():
     apps = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))["apps"]
-    chips = "".join(f'<button data-f="{k}"{" class=on" if k == "all" else ""}>{v}</button>' for k, v in FILTERS)
+    chips = "".join(f'<button data-f="{k}" data-t="f_{k}"{" class=on" if k == "all" else ""}>{v}</button>' for k, v in FILTERS)
     cards = "\n".join(card(a) for a in apps)
     used = []
     for a in apps:
@@ -160,8 +226,11 @@ def build():
             if k not in used:
                 used.append(k)
     cnt = {k: sum(1 for a in apps if k in a.get("langs", ["ko"])) for k in used}
-    opts = f'<option value="all">모든 언어 ({len(apps)})</option>' + "".join(
-        f'<option value="{k}">{E(LANG_NAME.get(k, k))} ({cnt[k]})</option>' for k in used)
+    used = [k for k in used if k in PAGE]   # 페이지 글자가 준비된 언어만 고를 수 있음
+    opts = "".join(f'<option value="{k}">{E(LANG_NAME.get(k, k))} ({cnt[k]})</option>' for k in used)
+    data = {"page": {k: PAGE[k] for k in used},
+            "apps": {k: {kk: vv for a in apps for kk, vv in app_texts(a, k).items()} for k in used}}
+    i18n = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     page = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NovaWorks — 프로그램 내려받기</title>
@@ -173,21 +242,22 @@ def build():
 <svg width="0" height="0" style="position:absolute"><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d7fe"/><stop offset=".5" stop-color="#ffce00"/><stop offset="1" stop-color="#ff3a44"/></linearGradient></svg>
 <header class="hero">
  <div class="logo"><i></i>NovaWorks</div>
- <h1>생활을 조금 더 편하게,<br><em>우리가 만든 앱을 한곳에서</em></h1>
- <p>PC용·휴대폰용 모두 여기서 무료로 받으세요. 새 앱이 나오면 이 페이지에 가장 먼저 올라와요.</p>
- <div class="langbar"><label for="lang">🌐 언어 Language</label><select id="lang">{opts}</select></div>
+ <h1><span data-t="h1a">생활을 조금 더 편하게,</span><br><em data-t="h1b">우리가 만든 앱을 한곳에서</em></h1>
+ <p data-t="lead">PC용·휴대폰용 모두 여기서 무료로 받으세요. 새 앱이 나오면 이 페이지에 가장 먼저 올라와요.</p>
+ <div class="langbar"><label for="lang">🌐 Language</label><select id="lang">{opts}</select></div>
  <div class="chips">{chips}</div>
  <div class="mine" id="mine"></div>
 </header>
 <main>
 {cards}
-<p class="empty" id="empty">이 언어로 쓸 수 있는 앱은 아직 없어요. 다른 언어를 골라 보세요.</p>
-<article class="app next"><div><div class="plus">+</div><b>다음 앱을 만들고 있어요</b>새 앱이 나오면 여기에 바로 추가돼요.<br>이 페이지를 즐겨찾기 해 두세요.</div></article>
+<p class="empty" id="empty" data-t="empty">이 언어로 쓸 수 있는 앱은 아직 없어요. 다른 언어를 골라 보세요.</p>
+<article class="app next"><div><div class="plus">+</div><b data-t="next_b">다음 앱을 만들고 있어요</b><span data-t="next_t">새 앱이 나오면 여기에 바로 추가돼요.<br>이 페이지를 즐겨찾기 해 두세요.</span></div></article>
 </main>
-<section class="howto"><details><summary>휴대폰에 APK 설치가 처음이세요?</summary>
-<p>① 'Android APK' 버튼을 눌러 내려받기 → ② 알림창에서 파일 열기 → ③ '이 출처 허용'을 한 번 켜고 설치. Google Play 앱(레디포트)은 Play 스토어에서 바로 설치돼요.</p>
-<p>PC용(Windows)은 내려받은 설치 파일을 두 번 누르면 돼요. 'Windows의 PC 보호' 창이 뜨면 '추가 정보 → 실행'을 누르세요.</p></details></section>
-<footer>© NovaWorks · 문의는 각 앱 안의 '의견 보내기'를 이용해 주세요.</footer>
+<section class="howto"><details><summary data-t="howto_s">휴대폰에 APK 설치가 처음이세요?</summary>
+<p data-t="howto_1">① 'Android APK' 버튼을 눌러 내려받기 → ② 알림창에서 파일 열기 → ③ '이 출처 허용'을 한 번 켜고 설치. Google Play 앱(레디포트)은 Play 스토어에서 바로 설치돼요.</p>
+<p data-t="howto_2">PC용(Windows)은 내려받은 설치 파일을 두 번 누르면 돼요. 'Windows의 PC 보호' 창이 뜨면 '추가 정보 → 실행'을 누르세요.</p></details></section>
+<footer data-t="footer">© NovaWorks · 문의는 각 앱 안의 '의견 보내기'를 이용해 주세요.</footer>
+<script type="application/json" id="i18n">{i18n}</script>
 <script>{JS}</script>
 </body></html>
 '''

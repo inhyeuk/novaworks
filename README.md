@@ -6,3 +6,4 @@
 - WordPeek 스토어 주소가 나오면 apps.json 의 wp-chrome·wp-edge 버튼에 url 넣고 soon 지우기.
 - 공개(첫 게시·저장소 만들기)는 사장님 승인권 T2612096088af — 실행은 [공통표준].
 - 언어(12-10 사장님): apps.json 각 앱 `langs`(화면 언어 코드)·`lang_note` → 맨 위 '언어 Language' 고르기로 그 언어로 쓸 수 있는 앱만 보임(PC·휴대폰 고르기와 함께 적용, 고른 언어는 브라우저에 기억). 새 언어 이름은 build.py LANG_NAME.
+- 번역(12-10 사장님 '언어를 고르면 그 언어로 설명'): 페이지 글자 build.py PAGE(ko·en·fr), 앱 글자 apps.json `i18n`. 처음 언어 = 전에 고른 것 → 브라우저 언어 → 한국어. 포스터 그림(img/*-cover.jpg) 속 글자는 한국어 그대로.
