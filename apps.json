@@ -303,7 +303,7 @@
      "kind": "zip",
      "top": "직접 설치 파일",
      "label": "ZIP 내려받기",
-     "url": "wordpeek/WordPeek-0.4.0.zip"
+     "url": "https://github.com/inhyeuk/novaworks/releases/download/wordpeek-v0.4.0/WordPeek-0.4.0.zip"
     }
    ],
    "links": [
