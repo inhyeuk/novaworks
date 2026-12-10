@@ -71,6 +71,15 @@ REMAKE.update({
                       "s": ["L'anglais sur le web, plus facile pour les coréanophones"], "p": ["Gratuit", "Chrome · Edge"],
                       "shot": "wordpeek-fr-shot.png", "shot_crop": (100, 284, 880, 728), "frame": (571, 152, 518, 296)},
 })
+# 미라고 영어·프랑스어: 실제 영어·프랑스어 화면(PC 웹, 12-10 1.0.13). 원래 휴대폰 그림 대신 가로 화면 칸.
+MIRAGO_FRAME = {"split": 1140, "w": 500, "shot_crop": (270, 335, 1190, 854), "frame": (585, 150, 500, 282),
+                "frame_style": "box-shadow:0 24px 60px #0009;border:3px solid #ffffff40"}
+REMAKE.update({
+ ("mirago", "en"): {**MIRAGO_FRAME, "h": "AI-made dramas,<br>sorted by genre", "fs": 50, "s": ["New episodes are added automatically"],
+                    "p": ["Free", "PC · Android"], "shot": "mirago-en-shot.png"},
+ ("mirago", "fr"): {**MIRAGO_FRAME, "h": "Des séries<br>créées par l'IA,<br>classées par genre", "fs": 46,
+                    "s": ["Nouveaux épisodes ajoutés automatiquement"], "p": ["Gratuit", "PC · Android"], "shot": "mirago-fr-shot.png"},
+})
 RHTML = """<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}html,body{width:1140px;height:600px;overflow:hidden}
 body{font-family:"Segoe UI",sans-serif;color:#fff;background:url({bg}) no-repeat 0 0/1140px 600px;position:relative}
@@ -117,11 +126,12 @@ def remake(app, lang, t):
         sp = tmp / "shot.png"
         Image.open(ROOT / "covers" / t["shot"]).convert("RGB").crop(t["shot_crop"]).save(sp)
         fx, fy, fw, fh = t["frame"]
-        shot = f'<div class="shot" style="left:{fx}px;top:{fy}px;width:{fw}px;height:{fh}px"><img src="{uri(sp)}"></div>'
+        shot = (f'<div class="shot" style="left:{fx}px;top:{fy}px;width:{fw}px;height:{fh}px;{t.get("frame_style", "")}">'
+                f'<img src="{uri(sp)}"></div>')
     n_lines = t["h"].count("<br>") + 1
     topy = 200 if t.get("title") else max(170, 300 - n_lines * t["fs"] // 2 - 40)
     html = (RHTML.replace("{bg}", uri(bgp)).replace("{icon}", uri(ROOT / "img" / f"{app}-icon.png")).replace("{title}", title)
-            .replace("{top}", str(topy)).replace("{w}", str(sx - 80)).replace("{fs}", str(t["fs"])).replace("{h}", t["h"])
+            .replace("{top}", str(topy)).replace("{w}", str(t.get("w", sx - 80))).replace("{fs}", str(t["fs"])).replace("{h}", t["h"])
             .replace("{s}", "".join(f'<div class="s">{x}</div>' for x in t["s"]))
             .replace("{p}", "".join(f"<span>{x}</span>" for x in t["p"]))
             .replace("{shot}", shot).replace("{labels}", "".join(f'<div class="lb" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{n}</div>'

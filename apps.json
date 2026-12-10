@@ -98,9 +98,11 @@
     }
    ],
    "langs": [
-    "ko"
+    "ko",
+    "en",
+    "fr"
    ],
-   "lang_note": "작품은 대부분 한국어(일부 영어)",
+   "lang_note": "화면은 한국어·영어·프랑스어(기기·브라우저 언어를 따라요). 작품은 대부분 한국어(일부 영어)",
    "i18n": {
     "en": {
      "name": "Mirago",
@@ -111,7 +113,7 @@
       "PC",
       "Android"
      ],
-     "lang_note": "App screens are in Korean for now (English version in progress). Most shows are in Korean, some in English.",
+     "lang_note": "Screens in Korean, English and French (follows your device or browser language). Most shows are in Korean, some in English.",
      "buttons": [
       {
        "top": "For PC",
@@ -137,7 +139,7 @@
       "PC",
       "Android"
      ],
-     "lang_note": "L'appli est en coréen pour l'instant (version française en cours). La plupart des séries sont en coréen, certaines en anglais.",
+     "lang_note": "Interface en coréen, anglais et français (selon la langue de l'appareil ou du navigateur). La plupart des séries sont en coréen, certaines en anglais.",
      "buttons": [
       {
        "top": "Pour PC",
