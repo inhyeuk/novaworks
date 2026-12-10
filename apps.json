@@ -41,7 +41,10 @@
        "label": "Google Play"
       }
      ],
-     "cover": "img/readyport-cover-en.jpg"
+     "cover": "img/readyport-cover-en.jpg",
+     "links": [
+      "Terms of Use"
+     ]
     },
     "fr": {
      "name": "ReadyPort",
@@ -58,9 +61,18 @@
        "label": "Google Play"
       }
      ],
-     "cover": "img/readyport-cover-fr.jpg"
+     "cover": "img/readyport-cover-fr.jpg",
+     "links": [
+      "Conditions d'utilisation"
+     ]
     }
-   }
+   },
+   "links": [
+    {
+     "label": "이용 약관",
+     "url": "terms.html"
+    }
+   ]
   },
   {
    "id": "mirago",
@@ -138,7 +150,10 @@
        "label": "Watch on the web"
       }
      ],
-     "cover": "img/mirago-cover-en.jpg"
+     "cover": "img/mirago-cover-en.jpg",
+     "links": [
+      "Terms of Use"
+     ]
     },
     "fr": {
      "name": "Mirago",
@@ -168,9 +183,18 @@
        "label": "Regarder sur le web"
       }
      ],
-     "cover": "img/mirago-cover-fr.jpg"
+     "cover": "img/mirago-cover-fr.jpg",
+     "links": [
+      "Conditions d'utilisation"
+     ]
     }
-   }
+   },
+   "links": [
+    {
+     "label": "이용 약관",
+     "url": "terms.html"
+    }
+   ]
   },
   {
    "id": "walkie",
@@ -238,7 +262,10 @@
        "label": "About page"
       }
      ],
-     "cover": "img/walkie-cover-en.jpg"
+     "cover": "img/walkie-cover-en.jpg",
+     "links": [
+      "Terms of Use"
+     ]
     },
     "fr": {
      "name": "Walkie Board",
@@ -264,9 +291,18 @@
        "label": "Page de présentation"
       }
      ],
-     "cover": "img/walkie-cover-fr.jpg"
+     "cover": "img/walkie-cover-fr.jpg",
+     "links": [
+      "Conditions d'utilisation"
+     ]
     }
-   }
+   },
+   "links": [
+    {
+     "label": "이용 약관",
+     "url": "terms.html"
+    }
+   ]
   },
   {
    "id": "wordpeek",
@@ -310,6 +346,10 @@
     {
      "label": "개인정보 처리방침",
      "url": "wordpeek/privacy.html"
+    },
+    {
+     "label": "이용 약관",
+     "url": "terms.html"
     }
    ],
    "langs": [
@@ -343,7 +383,8 @@
       }
      ],
      "links": [
-      "Privacy policy"
+      "Privacy policy",
+      "Terms of Use"
      ],
      "cover": "img/wordpeek-cover-en.jpg"
     },
@@ -371,7 +412,8 @@
       }
      ],
      "links": [
-      "Politique de confidentialité"
+      "Politique de confidentialité",
+      "Conditions d'utilisation"
      ],
      "cover": "img/wordpeek-cover-fr.jpg"
     }

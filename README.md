@@ -11,3 +11,4 @@
 - 영어·프랑스어 소개(12-10 사장님): 레디포트·미라고·워드픽도 i18n.en·fr(소개 글·포스터)이 있어 English·Français 목록에 보임. 카드 '사용 언어'는 실제 앱 화면 언어(한국어)로 두고 'English version in progress' 안내. 포스터는 covers/make_lang_covers.py REMAKE(원래 포스터 오른쪽 그림 유지·왼쪽 글만 영어). 앱이 영어 화면을 갖추면 langs 에 en 추가·lang_note 바꾸고, 영어 화면으로 포스터를 다시 찍기.
 - 포스터 다시 쓰기(remake)에 shot·shot_crop·frame 을 주면 원래 그림의 화면 칸 위에 실제 앱 화면을 덮어 붙임(12-10 WordPeek 0.4.0 영어·프랑스어). 앱이 번역을 마치면 covers/<앱>-en-shot.png·<앱>-fr-shot.png 로 같은 방식.
 - WordPeek 개인정보 처리방침(wordpeek/privacy.html)은 한 주소에 한국어·English·Français — ?lang= 또는 사이트에서 고른 언어(nw-lang)·브라우저 언어로 자동 선택.
+- 이용 약관(12-11, P-32): `python make_terms.py` → terms.html(한·영·불 한 주소, ?lang=·nw-lang·브라우저 언어). 문구 원본 = cstd.ipguard.terms(공통표준), 여러 앱용 다듬기는 make_terms.py FIX. 바닥글 ©·약관 링크는 build.py PAGE footer, 앱 카드마다 apps.json links 에 '이용 약관'(i18n en·fr links 도 같은 순서로).

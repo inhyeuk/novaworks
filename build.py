@@ -36,7 +36,7 @@ PAGE = {
         "howto_s": "휴대폰에 APK 설치가 처음이세요?",
         "howto_1": "① 'Android APK' 버튼을 눌러 내려받기 → ② 알림창에서 파일 열기 → ③ '이 출처 허용'을 한 번 켜고 설치. Google Play 앱(레디포트)은 Play 스토어에서 바로 설치돼요.",
         "howto_2": "PC용(Windows)은 내려받은 설치 파일을 두 번 누르면 돼요. 'Windows의 PC 보호' 창이 뜨면 '추가 정보 → 실행'을 누르세요.",
-        "footer": "© NovaWorks · 문의는 각 앱 안의 '의견 보내기'를 이용해 주세요."},
+        "footer": "© 2026 NovaWorks Studio. 모든 권리 보유. 무단 복제·재배포·상업적 이용 금지. · <a href=\"terms.html?lang=ko\">이용 약관</a> · 문의는 각 앱 안의 '의견 보내기'를 이용해 주세요."},
  "en": {"title": "NovaWorks — Downloads", "h1a": "Everyday life, a little easier.", "h1b": "All our apps in one place",
         "lead": "Get our apps for PC and phone here, free. New apps show up on this page first.",
         "f_all": "All", "f_pc": "PC", "f_mobile": "Phone", "f_browser": "Browser extension",
@@ -47,7 +47,7 @@ PAGE = {
         "howto_s": "First time installing an APK on your phone?",
         "howto_1": "① Tap 'Android APK' to download → ② open the file from the notification → ③ turn on 'Allow from this source' once, then install.",
         "howto_2": "For PC (Windows), double-click the downloaded installer. If 'Windows protected your PC' appears, click 'More info → Run anyway'.",
-        "footer": "© NovaWorks · For questions, use 'Send feedback' inside each app."},
+        "footer": "© 2026 NovaWorks Studio. All rights reserved. Copying, redistribution and unauthorized commercial use are prohibited. · <a href=\"terms.html?lang=en\">Terms of Use</a> · For questions, use 'Send feedback' inside each app."},
  "fr": {"title": "NovaWorks — Téléchargements", "h1a": "Un quotidien un peu plus simple,", "h1b": "toutes nos applis au même endroit",
         "lead": "Téléchargez gratuitement nos applis pour PC et mobile. Les nouvelles applis arrivent ici en premier.",
         "f_all": "Toutes", "f_pc": "PC", "f_mobile": "Mobile", "f_browser": "Extension de navigateur",
@@ -58,7 +58,7 @@ PAGE = {
         "howto_s": "Première installation d'un APK sur votre téléphone ?",
         "howto_1": "① Touchez 'Android APK' pour télécharger → ② ouvrez le fichier depuis la notification → ③ activez une fois 'Autoriser cette source', puis installez.",
         "howto_2": "Sur PC (Windows), double-cliquez sur le programme d'installation. Si « Windows a protégé votre ordinateur » s'affiche, cliquez sur « Informations complémentaires → Exécuter quand même ».",
-        "footer": "© NovaWorks · Pour toute question, utilisez « Envoyer un avis » dans chaque appli."},
+        "footer": "© 2026 NovaWorks Studio. Tous droits réservés. Copie, redistribution et usage commercial non autorisé interdits. · <a href=\"terms.html?lang=fr\">Conditions d'utilisation</a> · Pour toute question, utilisez « Envoyer un avis » dans chaque appli."},
 }
 # 언어 이름은 그 나라 말로(고르는 사람이 알아보게). 새 언어는 여기 한 줄 + apps.json langs 에 코드.
 LANG_NAME = {"ko": "한국어", "en": "English", "ja": "日本語", "zh": "中文", "vi": "Tiếng Việt", "th": "ไทย",
@@ -243,6 +243,7 @@ def build():
     i18n = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     page = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- NovaWorks — © 2026 NovaWorks Studio. All rights reserved. Copying, redistribution and unauthorized commercial use are prohibited. -->
 <title>NovaWorks — 프로그램 내려받기</title>
 <meta name="description" content="NovaWorks 가 만든 앱을 PC·휴대폰용 모두 한곳에서 무료로 내려받으세요.">
 <meta property="og:title" content="NovaWorks — 프로그램 내려받기">
@@ -266,7 +267,7 @@ def build():
 <section class="howto"><details><summary data-t="howto_s">휴대폰에 APK 설치가 처음이세요?</summary>
 <p data-t="howto_1">① 'Android APK' 버튼을 눌러 내려받기 → ② 알림창에서 파일 열기 → ③ '이 출처 허용'을 한 번 켜고 설치. Google Play 앱(레디포트)은 Play 스토어에서 바로 설치돼요.</p>
 <p data-t="howto_2">PC용(Windows)은 내려받은 설치 파일을 두 번 누르면 돼요. 'Windows의 PC 보호' 창이 뜨면 '추가 정보 → 실행'을 누르세요.</p></details></section>
-<footer data-t="footer">© NovaWorks · 문의는 각 앱 안의 '의견 보내기'를 이용해 주세요.</footer>
+<footer data-t="footer">© 2026 NovaWorks Studio. 모든 권리 보유. 무단 복제·재배포·상업적 이용 금지. · <a href="terms.html?lang=ko">이용 약관</a> · 문의는 각 앱 안의 '의견 보내기'를 이용해 주세요.</footer>
 <script type="application/json" id="i18n">{i18n}</script>
 <script>{JS}</script>
 </body></html>
