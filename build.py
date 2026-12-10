@@ -20,7 +20,8 @@ ICON = {
     "appstore": '<svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.7 4.7 0 0 0-3.7-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8 2.2-1.3 3-2.5a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.5-4.2zM14 5.1A4.3 4.3 0 0 0 15 2a4.4 4.4 0 0 0-2.9 1.5 4 4 0 0 0-1 3 3.6 3.6 0 0 0 2.9-1.4z"/></svg>',
 }
 ICON["mac"] = ICON["appstore"]
-DEVICE = {"windows": "pc", "zip": "pc", "chrome": "pc", "edge": "pc", "mac": "pc",
+ICON["msstore"] = '<svg viewBox="0 0 24 24"><path d="M8 6V5a4 4 0 0 1 8 0v1h4a1 1 0 0 1 1 1v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1zm2 0h4V5a2 2 0 0 0-4 0zM7.5 10v3.5H11V10zm4.5 0v3.5h3.5V10zm-4.5 4.5V18H11v-3.5zm4.5 0V18h3.5v-3.5z" fill-rule="evenodd"/></svg>'
+DEVICE = {"msstore": "pc", "windows": "pc", "zip": "pc", "chrome": "pc", "edge": "pc", "mac": "pc",
           "android": "android", "play": "android", "appstore": "ios", "web": "any"}
 FILTERS = [("all", "전체"), ("pc", "PC"), ("mobile", "휴대폰"), ("browser", "브라우저 확장")]
 # 페이지 글자(언어별). 앱 글자는 apps.json 각 앱 "i18n": {"en": {...}} — 없으면 한국어 그대로.
@@ -170,6 +171,7 @@ main{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-tem
 .dl .bt{display:flex;flex-direction:column;line-height:1.15}
 .dl small{font-size:11px;opacity:.8}.dl b{font-size:15.5px;white-space:nowrap}
 .k-windows{background:linear-gradient(135deg,#0067c0,#0a84ff)}
+.k-msstore{background:linear-gradient(135deg,#1b1b1b,#3a3a3a)}
 .k-android{background:linear-gradient(135deg,#167c3a,#3ddc84)}.k-android .bt,.k-android svg{color:#fff}
 .k-play{background:#000}.k-play svg{fill:url(#g)}
 .k-web{background:#ffffff10}

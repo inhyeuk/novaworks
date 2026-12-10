@@ -79,8 +79,14 @@
    ],
    "buttons": [
     {
+     "kind": "msstore",
+     "top": "Microsoft 스토어",
+     "label": "스토어에서 받기",
+     "url": "https://apps.microsoft.com/detail/9N8QSPPTB1L5"
+    },
+    {
      "kind": "windows",
-     "top": "PC용 설치",
+     "top": "PC용 설치 파일",
      "label": "Windows",
      "url": "https://github.com/inhyeuk/mirago/releases/latest/download/MiragoSetup.exe"
     },
@@ -116,7 +122,11 @@
      "lang_note": "Screens in Korean, English and French (follows your device or browser language). Most shows are in Korean, some in English.",
      "buttons": [
       {
-       "top": "For PC",
+       "top": "Microsoft Store",
+       "label": "Get it from the Store"
+      },
+      {
+       "top": "PC installer",
        "label": "Windows"
       },
       {
@@ -142,7 +152,11 @@
      "lang_note": "Interface en coréen, anglais et français (selon la langue de l'appareil ou du navigateur). La plupart des séries sont en coréen, certaines en anglais.",
      "buttons": [
       {
-       "top": "Pour PC",
+       "top": "Microsoft Store",
+       "label": "Obtenir sur le Store"
+      },
+      {
+       "top": "Installateur PC",
        "label": "Windows"
       },
       {
