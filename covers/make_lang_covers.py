@@ -27,6 +27,16 @@ h1{font-size:{fs}px;line-height:1.2;font-weight:800;letter-spacing:-.5px}
 <div class="pills">{p}</div></div><div class="shot"><img src="{shot}"></div></body></html>"""
 
 
+def _wait(png, secs=20):
+    """Edge headless 가 종료 뒤 조금 늦게 그림을 쓰는 때가 있어 파일이 생길 때까지 잠깐 기다린다(12-11)."""
+    import time
+    for _ in range(secs * 4):
+        if png.exists() and png.stat().st_size > 0:
+            time.sleep(0.3)
+            return
+        time.sleep(0.25)
+
+
 def uri(p):
     p = Path(p); mt = "image/png" if p.suffix == ".png" else "image/jpeg"
     return f"data:{mt};base64," + base64.b64encode(p.read_bytes()).decode()
@@ -41,6 +51,7 @@ def make(app, lang, t):
     subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={tmp / 'p'}",
                     "--window-size=1140,600", f"--screenshot={png}", (tmp / "c.html").as_uri()],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+    _wait(png)
     out = ROOT / "img" / f"{app}-cover-{lang}.jpg"
     Image.open(png).convert("RGB").crop((0, 0, 1140, 600)).save(out, quality=86, optimize=True)
     print(out, out.stat().st_size)
@@ -80,6 +91,14 @@ REMAKE.update({
  ("mirago", "fr"): {**MIRAGO_FRAME, "h": "Des séries<br>créées par l'IA,<br>classées par genre", "fs": 46,
                     "s": ["Nouveaux épisodes ajoutés automatiquement"], "p": ["Gratuit", "PC · Android"], "shot": "mirago-fr-shot.png"},
 })
+# 레디포트 영어·프랑스어: 나라 사진 칸 앞에 실제 영어·프랑스어 앱 화면(0.18.0, 12-10)을 휴대폰 모양으로 세운다.
+RP_PHONE = {"shot_crop": (0, 40, 720, 1520), "frame": (800, 40, 250, 514),
+            "frame_style": "border-radius:30px;border:7px solid #0b1020;box-shadow:0 24px 60px #000b"}
+for _lang in ("en", "fr"):
+    _t = REMAKE[("readyport", _lang)]
+    # 휴대폰에 가리는 가운데·오른쪽 칸은 나라 이름을 쓰지 않는다(조각 글자 방지), 원래 한국어 이름은 흐리게 지운 채로 둔다
+    _t["labels"] = [(x, y, w, h, n if i % 3 == 0 else "") for i, (x, y, w, h, n) in enumerate(_t["labels"])]
+    _t.update({**RP_PHONE, "shot": f"readyport-{_lang}-shot.png"})
 RHTML = """<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}html,body{width:1140px;height:600px;overflow:hidden}
 body{font-family:"Segoe UI",sans-serif;color:#fff;background:url({bg}) no-repeat 0 0/1140px 600px;position:relative}
@@ -141,6 +160,7 @@ def remake(app, lang, t):
     subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={tmp / 'p'}",
                     "--window-size=1140,600", f"--screenshot={png}", (tmp / "c.html").as_uri()],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+    _wait(png)
     out = ROOT / "img" / f"{app}-cover-{lang}.jpg"
     Image.open(png).convert("RGB").crop((0, 0, 1140, 600)).save(out, quality=86, optimize=True)
     print(out, out.stat().st_size)
