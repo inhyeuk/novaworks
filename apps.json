@@ -458,7 +458,7 @@
    "id": "wordpeek",
    "name": "WordPeek 단어 뜻 카드",
    "tagline": "영어 단어에 마우스만 올리면 한글 뜻이 쏙",
-   "desc": "웹페이지를 읽다가 모르는 단어에 마우스를 올리면 뜻 카드가 떠요. 가입 없이 무료.",
+   "desc": "웹페이지를 읽다가 모르는 단어에 마우스를 올리면 뜻 카드가 떠요. 영어 문장을 고르면 이 PC 안에서 번역해 줘요. 가입 없이 무료.",
    "color": "#0f766e",
    "platforms": [
     "pc",
@@ -487,7 +487,7 @@
      "kind": "zip",
      "top": "직접 설치 파일",
      "label": "ZIP 내려받기",
-     "url": "https://github.com/inhyeuk/novaworks/releases/download/wordpeek-v0.4.0/WordPeek-0.4.0.zip"
+     "url": "https://github.com/inhyeuk/novaworks/releases/download/wordpeek-v0.5.1/WordPeek-0.5.1.zip"
     }
    ],
    "links": [
@@ -510,7 +510,7 @@
     "en": {
      "name": "WordPeek",
      "tagline": "Hover over an English word to see its meaning in Korean",
-     "desc": "Reading a web page and stuck on a word? Hover over it and a meaning card pops up, in Korean. Made for Korean speakers reading English. Free, no sign-up.",
+     "desc": "Reading a web page and stuck on a word? Hover over it and a meaning card pops up, in Korean. Select an English sentence to translate it right on your PC. Made for Korean speakers reading English. Free, no sign-up.",
      "badges": [
       "Free",
       "Chrome · Edge extension"
@@ -539,7 +539,7 @@
     "fr": {
      "name": "WordPeek",
      "tagline": "Survolez un mot anglais pour voir son sens en coréen",
-     "desc": "Vous lisez une page web et un mot vous bloque ? Survolez-le : une fiche apparaît avec son sens en coréen. Conçu pour les coréanophones qui lisent l'anglais. Gratuit, sans inscription.",
+     "desc": "Vous lisez une page web et un mot vous bloque ? Survolez-le : une fiche apparaît avec son sens en coréen. Sélectionnez une phrase en anglais pour la traduire sur votre PC. Conçu pour les coréanophones qui lisent l'anglais. Gratuit, sans inscription.",
      "badges": [
       "Gratuit",
       "Extension Chrome · Edge"
