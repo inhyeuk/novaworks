@@ -36,6 +36,8 @@ PAGE = {
         "howto_s": "휴대폰에 APK 설치가 처음이세요?",
         "howto_1": "① 'Android APK' 버튼을 눌러 내려받기 → ② 알림창에서 파일 열기 → ③ '이 출처 허용'을 한 번 켜고 설치. Google Play 앱(레디포트)은 Play 스토어에서 바로 설치돼요.",
         "howto_2": "PC용(Windows)은 내려받은 설치 파일을 두 번 누르면 돼요. 'Windows의 PC 보호' 창이 뜨면 '추가 정보 → 실행'을 누르세요.",
+        "vids": "▶ 영상으로 보기", "vl_ko": "", "vl_en": "영어", "vyt": "YouTube에서 보기 ↗", "vclose": "닫기",
+        "vnote": "NovaWorks 가 직접 만든 홍보 영상이에요. 해설 목소리와 일부 장면에는 AI 도구를 썼어요.",
         "footer": "© 2026 NovaWorks Studio. 모든 권리 보유. 무단 복제·재배포·상업적 이용 금지. · <a href=\"terms.html?lang=ko\">이용 약관</a> · 문의는 각 앱 안의 '의견 보내기'를 이용해 주세요."},
  "en": {"title": "NovaWorks — Downloads", "h1a": "Everyday life, a little easier.", "h1b": "All our apps in one place",
         "lead": "Get our apps for PC and phone here, free. New apps show up on this page first.",
@@ -47,6 +49,8 @@ PAGE = {
         "howto_s": "First time installing an APK on your phone?",
         "howto_1": "① Tap 'Android APK' to download → ② open the file from the notification → ③ turn on 'Allow from this source' once, then install.",
         "howto_2": "For PC (Windows), double-click the downloaded installer. If 'Windows protected your PC' appears, click 'More info → Run anyway'.",
+        "vids": "▶ Watch videos", "vl_ko": "Korean", "vl_en": "", "vyt": "Watch on YouTube ↗", "vclose": "Close",
+        "vnote": "Promo videos made by NovaWorks. AI tools were used for the narration and some scenes.",
         "footer": "© 2026 NovaWorks Studio. All rights reserved. Copying, redistribution and unauthorized commercial use are prohibited. · <a href=\"terms.html?lang=en\">Terms of Use</a> · For questions, use 'Send feedback' inside each app."},
  "fr": {"title": "NovaWorks — Téléchargements", "h1a": "Un quotidien un peu plus simple,", "h1b": "toutes nos applis au même endroit",
         "lead": "Téléchargez gratuitement nos applis pour PC et mobile. Les nouvelles applis arrivent ici en premier.",
@@ -58,6 +62,8 @@ PAGE = {
         "howto_s": "Première installation d'un APK sur votre téléphone ?",
         "howto_1": "① Touchez 'Android APK' pour télécharger → ② ouvrez le fichier depuis la notification → ③ activez une fois 'Autoriser cette source', puis installez.",
         "howto_2": "Sur PC (Windows), double-cliquez sur le programme d'installation. Si « Windows a protégé votre ordinateur » s'affiche, cliquez sur « Informations complémentaires → Exécuter quand même ».",
+        "vids": "▶ Vidéos", "vl_ko": "Coréen", "vl_en": "Anglais", "vyt": "Voir sur YouTube ↗", "vclose": "Fermer",
+        "vnote": "Vidéos promotionnelles réalisées par NovaWorks. Des outils d'IA ont servi pour la voix et certaines scènes.",
         "footer": "© 2026 NovaWorks Studio. Tous droits réservés. Copie, redistribution et usage commercial non autorisé interdits. · <a href=\"terms.html?lang=fr\">Conditions d'utilisation</a> · Pour toute question, utilisez « Envoyer un avis » dans chaque appli."},
 }
 # 언어 이름은 그 나라 말로(고르는 사람이 알아보게). 새 언어는 여기 한 줄 + apps.json langs 에 코드.
@@ -85,6 +91,28 @@ def shown_in(a):
     return codes + [k for k in (a.get("i18n") or {}) if k not in codes]
 
 
+def vid_data(v, tr=None):
+    """영상 한 칸(언어별로 바뀌는 값만). tr = i18n 의 그 언어 덮어쓰기."""
+    o = {**v, **(tr or {})}
+    return {"t": o["title"], "yt": o.get("yt", ""), "src": o.get("src", ""), "p": o["poster"], "d": o.get("dur", ""),
+            "r": o.get("ratio", "v"), "l": o.get("lang", "ko")}
+
+
+def videos(a):
+    """카드 '영상으로 보기' 칸 — 누르면 페이지 위 창에서 재생(유튜브는 유튜브 embed, 나머지는 이 사이트의 mp4)."""
+    vs = a.get("videos") or []
+    if not vs:
+        return ""
+    tiles = []
+    for n, v in enumerate(vs):
+        d = vid_data(v)
+        tiles.append(f'<button class="vt" type="button" data-k="{a["id"]}.v{n}" data-yt="{E(d["yt"])}" data-src="{E(d["src"])}" data-r="{d["r"]}" data-l="{d["l"]}">'
+                     f'<span class="vimg"><img src="{E(d["p"])}" alt="" loading="lazy"><i class="vp"></i>'
+                     f'<em class="vd"{"" if d["d"] else " hidden"}>{E(d["d"])}</em><em class="vl" hidden></em></span>'
+                     f'<span class="vtt">{E(d["t"])}</span></button>')
+    return f'<div class="vids"><b data-t="vids">▶ 영상으로 보기</b><div class="vg">{"".join(tiles)}</div></div>'
+
+
 def card(a):
     i = a["id"]
     main = next((b for b in a["buttons"] if b.get("url") and not b.get("soon")), None)
@@ -103,6 +131,7 @@ def card(a):
   <div class="head"><img class="ic" src="img/{i}-icon.png" alt=""><div><h2 data-k="{i}.name">{E(a["name"])}</h2><div class="tags" data-k="{i}.badges">{badges}</div></div></div>
   <p class="tl" data-k="{i}.tagline">{E(a["tagline"])}</p>
   <p class="desc" data-k="{i}.desc">{E(a["desc"])}</p>
+  {videos(a)}
   <p class="langs"><b data-t="uselang">🌐 사용 언어</b>{langs}{note}</p>
   <div class="btns">{btns}</div>
   {f'<p class="links">{links}</p>' if links else ""}
@@ -125,6 +154,10 @@ def app_texts(a, lang):
         t = tb[n] if n < len(tb) else {}
         out[f"{i}.b{n}.top"] = t.get("top", b.get("top", ""))
         out[f"{i}.b{n}.label"] = t.get("label", b["label"])
+    tv = tr.get("videos", [])
+    for n, v in enumerate(a.get("videos") or []):
+        o = (v.get("i18n") or {}).get(lang, {}) if lang != "ko" else {}
+        out[f"{i}.v{n}"] = vid_data(v, {**o, **(tv[n] if n < len(tv) else {})})
     tl = tr.get("links", [])
     for n, l in enumerate(a.get("links", [])):
         out[f"{i}.l{n}"] = tl[n] if n < len(tl) else l["label"]
@@ -196,6 +229,33 @@ main{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-tem
 .howto details{background:#121a2f;border:1px solid #ffffff14;border-radius:14px;padding:12px 16px}
 .howto summary{cursor:pointer;color:#cbd5e1;font-weight:700}
 footer{text-align:center;color:#6b7896;font-size:13px;padding:24px 16px 40px}
+.vids{margin:0 0 14px}
+.vids>b{display:block;font-size:13px;color:#cbd5e1;margin:0 0 7px}
+.vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.vt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:5px;min-width:0}
+.vimg{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#0008;border:1px solid #ffffff1f}
+.vimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.vt:hover .vimg img{transform:scale(1.06)}
+.vt:hover .vimg{border-color:#fff8;box-shadow:0 8px 20px -8px var(--c)}
+.vt:focus-visible .vimg{outline:3px solid #facc15;outline-offset:2px}
+.vp{position:absolute;left:6px;bottom:6px;width:32px;height:32px;border-radius:50%;background:#000a;border:1.5px solid #ffffffb0;backdrop-filter:blur(4px);transition:transform .2s}
+.vp::after{content:"";position:absolute;left:11.5px;top:8.5px;border-left:11px solid #fff;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
+.vt:hover .vp{transform:scale(1.12)}
+.vd,.vl{position:absolute;font-style:normal;font-weight:700;font-size:11px;line-height:1.55;padding:0 6px;border-radius:6px}
+.vd{right:6px;bottom:11px;background:#000c;color:#fff}
+.vl{left:6px;top:6px;background:#facc15;color:#111}
+.vtt{font-size:12.5px;line-height:1.35;color:#cbd5e1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#vbox{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible;color:#fff}
+#vbox::backdrop{background:#000d;backdrop-filter:blur(5px)}
+.vwrap{background:#000;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px #000;margin:0 auto}
+#vbox.v .vwrap{height:min(80vh,860px);aspect-ratio:9/16;max-width:94vw}
+#vbox.h .vwrap{width:min(94vw,1100px);aspect-ratio:16/9;max-height:80vh}
+.vwrap iframe,.vwrap video{width:100%;height:100%;border:0;display:block;background:#000}
+.vcap{margin:12px auto 0;max-width:min(94vw,640px);text-align:center;font-size:15px;font-weight:700}
+.vcap small{display:block;margin-top:3px;font-weight:400;font-size:12.5px;color:#94a3b8}
+.vcap a{color:#93c5fd;font-weight:600;font-size:13px}
+.vx{position:fixed;top:14px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff70;background:#000a;color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+.vx:hover{background:#fff;color:#000}
 @media(max-width:420px){main{grid-template-columns:1fr}.dl{min-width:0;flex:1 1 140px}}
 """
 
@@ -211,12 +271,27 @@ function apply(){const L=sel.value,P=D.page[L],A=D.apps[L];let n=0;
  document.getElementById('mine').textContent=P.mine.replace('{dev}',P['d_'+dev]);
  document.body.style.setProperty('--mine',JSON.stringify(P.minetag));
  document.querySelectorAll('[data-k]').forEach(e=>{const v=A[e.dataset.k];if(v==null)return;
+  if(e.classList.contains('vt')){setVid(e,v,L,P);return;}
   if(e.tagName==='IMG'){if(e.getAttribute('src')!==v)e.src=v;}else if(Array.isArray(v))e.innerHTML=v.map(t=>'<span class="tag">'+esc(t)+'</span>').join('');else{e.textContent=v;if(e.tagName==='SMALL')e.hidden=!v;}});
  document.querySelectorAll('.app[data-plat]').forEach(a=>{const ok=(plat==='all'||a.dataset.plat.split(' ').includes(plat))&&a.dataset.lang.split(' ').includes(L);
   a.classList.toggle('hide',!ok);if(ok)n++;const h=a.querySelector('h2').textContent;const cv=a.querySelector('.cover');
   if(cv){cv.setAttribute('aria-label',h);cv.querySelector('img').alt=h+' '+P.shot;}});
  document.getElementById('empty').classList.toggle('show',n===0);
  try{localStorage.setItem('nw-lang',L)}catch(e){}}
+function setVid(e,v,L,P){e.dataset.yt=v.yt;e.dataset.src=v.src;e.dataset.r=v.r;e.dataset.l=v.l;
+ const im=e.querySelector('img');if(im.getAttribute('src')!==v.p)im.src=v.p;e.querySelector('.vtt').textContent=v.t;
+ const d=e.querySelector('.vd');d.textContent=v.d;d.hidden=!v.d;const g=e.querySelector('.vl'),lt=v.l!==L?(P['vl_'+v.l]||''):'';g.textContent=lt;g.hidden=!lt;
+ e.setAttribute('aria-label','▶ '+v.t+(v.d?' ('+v.d+')':''));}
+const vb=document.getElementById('vbox'),vw=vb.querySelector('.vwrap'),vc=vb.querySelector('.vcap');
+function closeVid(){vw.innerHTML='';if(vb.open)vb.close();}
+document.querySelectorAll('.vt').forEach(t=>t.onclick=()=>{const P=D.page[sel.value]||D.page.ko,yt=t.dataset.yt,src=t.dataset.src;
+ vb.className=t.dataset.r==='h'?'h':'v';
+ vw.innerHTML=yt?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(yt)+'?autoplay=1&rel=0&playsinline=1" title="'+esc(t.querySelector('.vtt').textContent)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+  :'<video src="'+esc(src)+'" poster="'+esc(t.querySelector('img').getAttribute('src'))+'" controls autoplay playsinline preload="metadata"></video>';
+ vc.innerHTML=esc(t.querySelector('.vtt').textContent)+(yt?' · <a href="https://youtu.be/'+encodeURIComponent(yt)+'" target="_blank" rel="noopener">'+esc(P.vyt)+'</a>':'')+'<small>'+esc(P.vnote)+'</small>';
+ vb.querySelector('.vx').setAttribute('aria-label',P.vclose);
+ if(vb.showModal)vb.showModal();else vb.setAttribute('open','');});
+vb.querySelector('.vx').onclick=closeVid;vb.addEventListener('click',e=>{if(e.target===vb)closeVid();});vb.addEventListener('close',()=>{vw.innerHTML='';});
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));plat=b.dataset.f;apply();});
 sel.onchange=apply;
@@ -268,6 +343,7 @@ def build():
 <p data-t="howto_1">① 'Android APK' 버튼을 눌러 내려받기 → ② 알림창에서 파일 열기 → ③ '이 출처 허용'을 한 번 켜고 설치. Google Play 앱(레디포트)은 Play 스토어에서 바로 설치돼요.</p>
 <p data-t="howto_2">PC용(Windows)은 내려받은 설치 파일을 두 번 누르면 돼요. 'Windows의 PC 보호' 창이 뜨면 '추가 정보 → 실행'을 누르세요.</p></details></section>
 <footer data-t="footer">© 2026 NovaWorks Studio. 모든 권리 보유. 무단 복제·재배포·상업적 이용 금지. · <a href="terms.html?lang=ko">이용 약관</a> · 문의는 각 앱 안의 '의견 보내기'를 이용해 주세요.</footer>
+<dialog id="vbox" class="v"><button class="vx" type="button" aria-label="닫기">×</button><div class="vwrap"></div><p class="vcap"></p></dialog>
 <script type="application/json" id="i18n">{i18n}</script>
 <script>{JS}</script>
 </body></html>

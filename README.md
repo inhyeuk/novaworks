@@ -12,3 +12,5 @@
 - 포스터 다시 쓰기(remake)에 shot·shot_crop·frame 을 주면 원래 그림의 화면 칸 위에 실제 앱 화면을 덮어 붙임(12-10 WordPeek 0.4.0 영어·프랑스어). 앱이 번역을 마치면 covers/<앱>-en-shot.png·<앱>-fr-shot.png 로 같은 방식.
 - WordPeek 개인정보 처리방침(wordpeek/privacy.html)은 한 주소에 한국어·English·Français — ?lang= 또는 사이트에서 고른 언어(nw-lang)·브라우저 언어로 자동 선택.
 - 이용 약관(12-11, P-32): `python make_terms.py` → terms.html(한·영·불 한 주소, ?lang=·nw-lang·브라우저 언어). 문구 원본 = cstd.ipguard.terms(공통표준), 여러 앱용 다듬기는 make_terms.py FIX. 바닥글 ©·약관 링크는 build.py PAGE footer, 앱 카드마다 apps.json links 에 '이용 약관'(i18n en·fr links 도 같은 순서로).
+- 영상으로 보기(12-17 사장님 '앱별 대표 홍보 영상 2~3개를 페이지에'): apps.json 각 앱 `videos`(제목·유튜브 ID 또는 video/…mp4·세로 표지·길이·영상 말·i18n) → 카드 설명 아래 표지 칸, 누르면 페이지 위 창에서 재생. 유튜브에 공개된 영상은 유튜브 embed(youtube-nocookie, 조회수가 유튜브에 남음), 인스타·예약본처럼 유튜브에 없는 것은 `python videos_prep.py` 가 가볍게 다시 압축해 video/ 에 둠(세로 720p·가로 1280, 합계 약 20MB). 표지는 img/v/<이름>.jpg(9:16). 영어·프랑스어 화면에서는 영어판이 있으면 영어판(워키), 없으면 'Korean/Coréen' 표시. 새 홍보 영상이 나오면 SPEC 한 줄 + videos 한 칸 → videos_prep.py → build.py.
+- WordPeek 스토어 버튼(12-17): 크롬(12-12)·엣지(12-15) 공개 — 버튼 연결됨.
