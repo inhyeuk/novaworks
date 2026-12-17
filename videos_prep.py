@@ -16,7 +16,9 @@ FF = media.ffmpeg_exe()
 MK = Path(r"E:/Projects/Marketing/campaigns")
 RV = Path(r"E:/Projects/ReadyPort_videos")
 WK = Path(r"E:/Projects/walkie")
-# 이름, 원본, 표지 시각(초), 직접 재생(True) / 유튜브(False), 가로 영상이면 표지로 자를 왼쪽 위치(화면 너비 비율, 세로 영상은 None)
+RI = Path(r"E:/Projects/RealtyInsight/video/out")
+RC = MK / "2026-12-17_realty"
+# 이름, 원본, 표지 시각(초) 또는 표지로 쓸 그림 파일, 직접 재생(True) / 유튜브(False), 가로 영상이면 표지로 자를 왼쪽 위치(화면 너비 비율, 세로 영상은 None)
 SPEC = [
     ("readyport-parents", MK / "2026-12-11_readyport_reel/parents.mp4", 1.2, True, None),       # 인스타 릴스 게시본(C261209-01)
     ("readyport-entrycard", RV / "b2/입국카드_미리채우기_TW_1080x1920.mp4", 1.5, False, None),  # 유튜브 -GMedeNqQDA
@@ -28,6 +30,9 @@ SPEC = [
     ("walkie-intro-en", WK / "tools/dist/site/video/walkie-intro-en.mp4", 75, True, 0.08),
     ("mirago-story", MK / "2026-12-16_mirago_reel/draft_v1.mp4", 1.0, True, None),             # 인스타 릴스 예약본(C261215-03)
     ("wordpeek-story", MK / "2026-12-10_wordpeek/draft_v6.mp4", 1.0, True, None),               # 인스타 릴스 예약본(C261216-01)
+    ("realty-reel", RC / "reel_ep01.mp4", 1.0, True, None),                                     # 릴스·쇼츠 예약본(C261217-02·03)
+    ("realty-news01", RI / "realty_news01.mp4", RC / "ep01_card1.jpg", False, None),            # 유튜브 9cUonvN79bE(뉴스 확인 1편)
+    ("realty-news02", RI / "realty_news02.mp4", RC / "ep02_card1.jpg", False, None),            # 유튜브 JHoNn4eDjg4(뉴스 확인 2편)
 ]
 
 
@@ -44,11 +49,22 @@ def main(force=False):
         assert src.exists(), src
         jpg = ROOT / "img" / "v" / f"{name}.jpg"
         if force or not jpg.exists():
-            if wide is not None:   # 가로 영상: 인물·장면이 있는 쪽을 세로로 잘라 표지로
+            if isinstance(t, Path):   # 그림 표지(예: 같은 편 카드뉴스 1장): 너비 360 에 맞추고 위아래는 그림 끝 색으로 채움
+                from PIL import Image
+                im = Image.open(t).convert("RGB")
+                im = im.resize((360, round(im.height * 360 / im.width)), Image.LANCZOS)
+                cv = Image.new("RGB", (360, 640), im.getpixel((2, 2)))
+                y = (640 - im.height) // 2
+                cv.paste(Image.new("RGB", (360, 640 - y), im.getpixel((2, im.height - 3))), (0, y))
+                cv.paste(im, (0, y))
+                cv.save(jpg, quality=86)
+                vf = None
+            elif wide is not None:   # 가로 영상: 인물·장면이 있는 쪽을 세로로 잘라 표지로
                 vf = f"crop=ih*9/16:ih:iw*{wide}:0,scale=360:640"
             else:
                 vf = "scale=360:640:force_original_aspect_ratio=increase,crop=360:640"
-            run(["-ss", str(t), "-i", str(src), "-frames:v", "1", "-vf", vf, "-q:v", "4", str(jpg)])
+            if vf:
+                run(["-ss", str(t), "-i", str(src), "-frames:v", "1", "-vf", vf, "-q:v", "4", str(jpg)])
         if host:
             mp4 = ROOT / "video" / f"{name}.mp4"
             if force or not mp4.exists():

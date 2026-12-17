@@ -568,6 +568,70 @@
      }
     }
    ]
+  },
+  {
+   "id": "realty",
+   "name": "서울 부동산 인사이트",
+   "tagline": "서울 집값 뉴스, 실거래로 확인해요",
+   "desc": "서울 아파트·연립·오피스텔 실거래와 법원 경매를 매일 아침 모아 한 화면에 보여 줘요. 머신러닝으로 앞으로의 흐름도 가늠해요. 설치 없이 웹에서, Google 로그인 후 무료로 써요.",
+   "color": "#257de0",
+   "platforms": [
+    "pc",
+    "mobile"
+   ],
+   "badges": [
+    "무료",
+    "웹",
+    "PC·휴대폰"
+   ],
+   "buttons": [
+    {
+     "kind": "web",
+     "top": "설치 없이",
+     "label": "웹에서 바로 보기",
+     "url": "https://seoul-realty-insight.web.app/"
+    }
+   ],
+   "langs": [
+    "ko"
+   ],
+   "lang_note": "서울 부동산 공개 자료를 한국어로 보여 줘요. 투자 권유가 아닌 분석 정보예요.",
+   "links": [
+    {
+     "label": "이용 약관",
+     "url": "https://seoul-realty-insight.web.app/terms.html"
+    },
+    {
+     "label": "개인정보 안내",
+     "url": "https://seoul-realty-insight.web.app/privacy.html"
+    }
+   ],
+   "videos": [
+    {
+     "title": "집값 뉴스, 실거래로 확인",
+     "ratio": "v",
+     "lang": "ko",
+     "poster": "img/v/realty-reel.jpg",
+     "src": "video/realty-reel.mp4",
+     "dur": "0:38"
+    },
+    {
+     "title": "뉴스 확인 1편 · 가격대별 집값",
+     "ratio": "h",
+     "lang": "ko",
+     "poster": "img/v/realty-news01.jpg",
+     "yt": "9cUonvN79bE",
+     "dur": "6:40"
+    },
+    {
+     "title": "뉴스 확인 2편 · 신축 전세",
+     "ratio": "h",
+     "lang": "ko",
+     "poster": "img/v/realty-news02.jpg",
+     "yt": "JHoNn4eDjg4",
+     "dur": "8:22"
+    }
+   ]
   }
  ]
 }

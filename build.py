@@ -322,7 +322,7 @@ def build():
 <title>NovaWorks — 프로그램 내려받기</title>
 <meta name="description" content="NovaWorks 가 만든 앱을 PC·휴대폰용 모두 한곳에서 무료로 내려받으세요.">
 <meta property="og:title" content="NovaWorks — 프로그램 내려받기">
-<meta property="og:description" content="레디포트·Mirago·워키·WordPeek — PC·휴대폰용 앱을 한곳에서.">
+<meta property="og:description" content="레디포트·Mirago·워키·WordPeek·서울 부동산 인사이트 — PC·휴대폰용 앱을 한곳에서.">
 <meta property="og:image" content="img/walkie-cover.jpg">
 <style>{CSS}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d7fe"/><stop offset=".5" stop-color="#ffce00"/><stop offset="1" stop-color="#ff3a44"/></linearGradient></svg>
