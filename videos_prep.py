@@ -30,6 +30,8 @@ SPEC = [
     ("walkie-intro-en", WK / "tools/dist/site/video/walkie-intro-en.mp4", 75, True, 0.08),
     ("mirago-story", MK / "2026-12-16_mirago_reel/draft_v1.mp4", 1.0, True, None),             # 인스타 릴스 예약본(C261215-03)
     ("wordpeek-story", MK / "2026-12-10_wordpeek/draft_v6.mp4", 1.0, True, None),               # 인스타 릴스 예약본(C261216-01)
+    ("mirago-story2", MK / "2026-12-17_mirago_reel2/draft_v1.mp4", 1.0, True, None),            # 인스타 릴스 예약본(C261217-08, 12-24)
+    ("wordpeek-story2", MK / "2026-12-17_wordpeek_reel2/draft_v1.mp4", 1.0, True, None),        # 인스타 릴스 예약본(C261217-09, 12-29)
     ("realty-reel", RC / "reel_ep01.mp4", 1.0, True, None),                                     # 릴스·쇼츠 예약본(C261217-02·03)
     ("realty-news01", RI / "realty_news01.mp4", RC / "ep01_card1.jpg", False, None),            # 유튜브 9cUonvN79bE(뉴스 확인 1편)
     ("realty-news02", RI / "realty_news02.mp4", RC / "ep02_card1.jpg", False, None),            # 유튜브 JHoNn4eDjg4(뉴스 확인 2편)

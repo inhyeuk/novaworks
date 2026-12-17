@@ -264,6 +264,22 @@
        "title": "Les dramas IA dans l'ordre, dès l'épisode 1"
       }
      }
+    },
+    {
+     "title": "다음 편 찾느라 밤이 갈 때",
+     "ratio": "v",
+     "lang": "ko",
+     "poster": "img/v/mirago-story2.jpg",
+     "src": "video/mirago-story2.mp4",
+     "dur": "0:25",
+     "i18n": {
+      "en": {
+       "title": "When finding the next episode eats your evening"
+      },
+      "fr": {
+       "title": "Quand chercher l'épisode suivant prend la soirée"
+      }
+     }
     }
    ]
   },
@@ -564,6 +580,22 @@
       },
       "fr": {
        "title": "Survolez un mot, voyez son sens"
+      }
+     }
+    },
+    {
+     "title": "모르는 단어에서 멈췄다면",
+     "ratio": "v",
+     "lang": "ko",
+     "poster": "img/v/wordpeek-story2.jpg",
+     "src": "video/wordpeek-story2.mp4",
+     "dur": "0:27",
+     "i18n": {
+      "en": {
+       "title": "When an unknown word stops your reading"
+      },
+      "fr": {
+       "title": "Quand un mot inconnu interrompt votre lecture"
       }
      }
     }
