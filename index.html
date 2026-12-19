@@ -22,7 +22,7 @@ a{color:inherit}
 .chips button.on{background:#fff;color:#0b1020;font-weight:700}
 .mine{margin-top:14px;font-size:13px;color:#9fb0d0}
 main{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:22px}
-.app{background:#121a2f;border:1px solid #ffffff14;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.app{min-width:0;background:#121a2f;border:1px solid #ffffff14;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .app:hover{transform:translateY(-4px);box-shadow:0 18px 40px -12px var(--c)}
 .app.hide{display:none}
 .cover{position:relative;display:block;aspect-ratio:1140/600;overflow:hidden;background:var(--c)}
@@ -86,7 +86,7 @@ footer{text-align:center;color:#6b7896;font-size:13px;padding:24px 16px 40px}
 .vd,.vl{position:absolute;font-style:normal;font-weight:700;font-size:11px;line-height:1.55;padding:0 6px;border-radius:6px}
 .vd{right:6px;bottom:11px;background:#000c;color:#fff}
 .vl{left:6px;top:6px;background:#facc15;color:#111}
-.vtt{font-size:12.5px;line-height:1.35;color:#cbd5e1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vtt{font-size:12.5px;line-height:1.35;min-height:2.7em;color:#cbd5e1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #vbox{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible;color:#fff}
 #vbox::backdrop{background:#000d;backdrop-filter:blur(5px)}
 .vwrap{background:#000;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px #000;margin:0 auto}
@@ -98,7 +98,24 @@ footer{text-align:center;color:#6b7896;font-size:13px;padding:24px 16px 40px}
 .vcap a{color:#93c5fd;font-weight:600;font-size:13px}
 .vx{position:fixed;top:14px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff70;background:#000a;color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
 .vx:hover{background:#fff;color:#000}
-@media(max-width:420px){main{grid-template-columns:1fr}.dl{min-width:0;flex:1 1 140px}}
+@media(max-width:420px){main{grid-template-columns:minmax(0,1fr)}.dl{min-width:0;flex:1 1 140px}}
+/* 카드 칸 줄맞춤(디자인 12-20): 같은 행 카드끼리 표지·이름·소개·설명·영상·사용 언어·버튼·약관이 같은 높이에서 시작 */
+.vids.none,.links:empty{margin:0}
+.btns{align-content:flex-start;row-gap:13px}.langs{align-content:flex-start}
+.dl{position:relative;flex:1 1 auto}
+.dl.pick::after{position:absolute;top:-9px;right:8px;margin:0;line-height:1.5;box-shadow:0 2px 6px #0008}
+@supports (grid-template-rows:subgrid){
+ main{row-gap:0}
+ .app{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;margin-bottom:22px}
+ .app.hide{display:none}
+ .app{min-width:0}
+ .app.next{display:flex;grid-row:span 8}
+ .body{display:contents}
+ .body>*{align-self:start;margin-left:20px;margin-right:20px}
+ .body>.head{margin-top:18px}
+ .body>.links{margin-bottom:20px}
+ .desc{flex:none}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d7fe"/><stop offset=".5" stop-color="#ffce00"/><stop offset="1" stop-color="#ff3a44"/></linearGradient></svg>
 <header class="hero">
