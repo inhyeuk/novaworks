@@ -57,6 +57,7 @@ def make(app, lang, t):
     print(out, out.stat().st_size)
 
 
+# (워드픽은 12-20부터 covers/make_wordpeek_cover.py 가 한·영·불을 따로 만든다)
 # 원래 한국어 포스터의 오른쪽 그림은 그대로 두고, 왼쪽 글자 칸만 지워 그 언어 글로 다시 쓴다.
 # split: 지울 왼쪽 폭, labels: 그림 위 글자(예: 나라 이름)를 흐리게 지우고 새로 쓸 자리 [(x, y, w, h, 글)]
 RP_TILES = [(666, 62), (822, 62), (978, 62), (666, 226), (822, 226), (978, 226), (666, 389), (822, 389), (978, 389)]
@@ -67,9 +68,6 @@ REMAKE = {
                        "labels": [(x + 6, y + 108, 132, 38, n) for (x, y), n in zip(RP_TILES, RP_NAMES)]},
  ("mirago", "en"): {"split": 760, "h": "AI-made dramas,<br>sorted by genre", "fs": 54, "s": ["New episodes are added automatically"],
                     "p": ["Free", "PC · Android"]},
- ("wordpeek", "en"): {"split": 520, "h": "Hover a word,<br>see it in Korean", "fs": 50, "s": ["English web pages made easy for Korean speakers"],
-                      "p": ["Free", "Chrome · Edge"],
-                      "shot": "wordpeek-en-shot.png", "shot_crop": (100, 284, 880, 728), "frame": (571, 152, 518, 296)},
 }
 RP_NAMES_FR = ["Thaïlande", "Japon", "Singapour", "Malaisie", "Indonésie", "Taïwan", "Chine", "Philippines", "Viêt Nam"]
 REMAKE.update({
@@ -78,9 +76,6 @@ REMAKE.update({
                        "labels": [(x + 6, y + 108, 132, 38, n) for (x, y), n in zip(RP_TILES, RP_NAMES_FR)]},
  ("mirago", "fr"): {"split": 760, "h": "Des séries créées par<br>l'IA, classées par genre", "fs": 48,
                     "s": ["Nouveaux épisodes ajoutés automatiquement"], "p": ["Gratuit", "PC · Android"]},
- ("wordpeek", "fr"): {"split": 520, "h": "Survolez un mot,<br>lisez-le en coréen", "fs": 46,
-                      "s": ["L'anglais sur le web, plus facile pour les coréanophones"], "p": ["Gratuit", "Chrome · Edge"],
-                      "shot": "wordpeek-fr-shot.png", "shot_crop": (100, 284, 880, 728), "frame": (571, 152, 518, 296)},
 })
 # 미라고 영어·프랑스어: 실제 영어·프랑스어 화면(PC 웹, 12-10 1.0.13). 원래 휴대폰 그림 대신 가로 화면 칸.
 MIRAGO_FRAME = {"split": 1140, "w": 500, "shot_crop": (270, 335, 1190, 854), "frame": (585, 150, 500, 282),

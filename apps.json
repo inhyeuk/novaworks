@@ -457,7 +457,7 @@
   {
    "id": "wordpeek",
    "name": "WordPeek 단어 뜻 카드",
-   "tagline": "영어 단어에 마우스만 올리면 한글 뜻이 쏙",
+   "tagline": "영어·일본어·중국어·프랑스어 단어 뜻부터 문장 번역까지",
    "desc": "웹페이지를 읽다가 모르는 단어에 마우스를 올리면 뜻 카드가 떠요. 영어·프랑스어·일본어·중국어 단어를 한글로 풀어 주고, 문장을 고르면 이 PC 안에서 번역해 줘요. 가입 없이 무료.",
    "color": "#0f766e",
    "platforms": [
@@ -466,7 +466,8 @@
    ],
    "badges": [
     "무료",
-    "크롬·엣지 확장"
+    "크롬·엣지 확장",
+    "4개 언어 · 문장 번역"
    ],
    "buttons": [
     {
@@ -509,11 +510,12 @@
    "i18n": {
     "en": {
      "name": "WordPeek",
-     "tagline": "Hover over an English word to see its meaning in Korean",
+     "tagline": "Words in English, Japanese, Chinese and French in Korean, plus sentence translation",
      "desc": "Reading a web page and stuck on a word? Hover over it and a meaning card pops up, in Korean, for English, French, Japanese and Chinese words. Select a sentence to translate it right on your PC. Made for Korean speakers reading foreign languages. Free, no sign-up.",
      "badges": [
       "Free",
-      "Chrome · Edge extension"
+      "Chrome · Edge extension",
+      "4 languages · sentences"
      ],
      "lang_note": "Screens in Korean, English and French (follows your browser language); meanings are given in Korean",
      "buttons": [
@@ -538,11 +540,12 @@
     },
     "fr": {
      "name": "WordPeek",
-     "tagline": "Survolez un mot anglais pour voir son sens en coréen",
+     "tagline": "Mots anglais, japonais, chinois et français en coréen, et traduction de phrases",
      "desc": "Vous lisez une page web et un mot vous bloque ? Survolez-le : une fiche apparaît avec son sens en coréen, pour les mots anglais, français, japonais et chinois. Sélectionnez une phrase pour la traduire sur votre PC. Conçu pour les coréanophones qui lisent des langues étrangères. Gratuit, sans inscription.",
      "badges": [
       "Gratuit",
-      "Extension Chrome · Edge"
+      "Extension Chrome · Edge",
+      "4 langues · phrases"
      ],
      "lang_note": "Interface en coréen, anglais et français (selon la langue du navigateur) ; définitions en coréen",
      "buttons": [
