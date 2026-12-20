@@ -164,23 +164,27 @@ def app_texts(a, lang):
     return out
 
 
+# NovaWorks 전용 바탕 무늬 — 원본 E:\Projects\Design\specs\novaworks\pattern.svg ([디자인] 브랜드 자산, 12-20). 바꿀 땐 원본을 고치고 여기 다시 붙임.
+PATTERN = ('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><g fill="none" stroke-width="1.5"><rect x="18" y="20" width="22" height="22" rx="7" stroke="#a78bfa" stroke-opacity=".12"/><rect x="104" y="98" width="16" height="16" rx="5" stroke="#38bdf8" stroke-opacity=".11" transform="rotate(12 112 106)"/></g><g fill="#c4b5fd" fill-opacity=".10"><path d="M118 22q2 12 12 14q-10 2-12 14q-2-12-12-14q10-2 12-14z"/></g><g fill="#7dd3fc" fill-opacity=".09"><path d="M42 104q1.4 8 8 9.4q-6.6 1.4-8 9.4q-1.4-8-8-9.4q6.6-1.4 8-9.4z"/></g><g fill="#e8ecf6" fill-opacity=".08"><circle cx="78" cy="58" r="1.6"/><circle cx="146" cy="142" r="1.2"/><circle cx="8" cy="148" r="1.2"/><circle cx="76" cy="136" r="1"/></g></svg>')
+PATTERN_URI = "data:image/svg+xml," + __import__("urllib.parse").parse.quote(PATTERN, safe=" =:/,.-")
+
 CSS = """
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif;background:#0b1020;color:#e8ecf6}
+body{margin:0;font:16px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif;background:#1f2944 url("@PATTERN@") repeat 0 0/160px;color:#e8ecf6}
 a{color:inherit}
 .hero{position:relative;overflow:hidden;padding:64px 20px 56px;text-align:center;
- background:radial-gradient(1200px 500px at 15% -10%,#6d28d9 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#0ea5e9 0,transparent 55%),#0b1020}
+ background:radial-gradient(1200px 500px at 15% -10%,#6d28d9 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#0ea5e9 0,transparent 55%),transparent}
 .hero .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.5px;opacity:.95}
 .hero .logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#38bdf8);display:inline-block;box-shadow:0 6px 20px #38bdf866}
 .hero h1{margin:18px 0 8px;font-size:clamp(28px,5vw,46px);line-height:1.25;font-weight:800}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#c4b5fd,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#cdbfff,#9ae0fd);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin:0 auto;max-width:620px;color:#c3cbe0}
 .chips{margin-top:22px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .chips button{font:inherit;font-size:14px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;padding:7px 16px;border-radius:999px;cursor:pointer}
 .chips button.on{background:#fff;color:#0b1020;font-weight:700}
-.mine{margin-top:14px;font-size:13px;color:#9fb0d0}
-main{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:22px}
-.app{min-width:0;background:#121a2f;border:1px solid #ffffff14;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.mine{margin-top:16px;font-size:13px;color:#b9c5de}
+main{max-width:1180px;margin:0 auto;padding:32px 16px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:32px}
+.app{min-width:0;background:#121a2f;border:1px solid #ffffff1f;box-shadow:0 12px 32px -16px #000c;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .app:hover{transform:translateY(-4px);box-shadow:0 18px 40px -12px var(--c)}
 .app.hide{display:none}
 .cover{position:relative;display:block;aspect-ratio:1140/600;overflow:hidden;background:var(--c)}
@@ -188,15 +192,15 @@ main{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-tem
 .app:hover .cover img{transform:scale(1.05)}
 .cover .play{position:absolute;right:14px;bottom:14px;background:#000a;backdrop-filter:blur(6px);color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s;text-decoration:none}
 .app:hover .cover .play,.cover:focus .play{opacity:1;transform:none}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.body{padding:24px 24px 24px;display:flex;flex-direction:column;flex:1}
 .head{display:flex;gap:12px;align-items:center}
 .ic{width:52px;height:52px;border-radius:14px;flex:none;box-shadow:0 4px 14px #0006;background:#fff}
 .head h2{margin:0;font-size:20px;line-height:1.3}
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
 .tag{font-size:11.5px;padding:1px 8px;border-radius:6px;background:#ffffff14;color:#cbd5e1}
-.tl{margin:14px 0 4px;font-weight:700;font-size:17px;color:#fff}
-.desc{margin:0 0 14px;color:#a9b4cc;font-size:14.5px;flex:1}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
+.tl{margin:24px 0 0;font-weight:700;font-size:17px;color:#fff}
+.desc{margin:16px 0 0;color:#a9b4cc;font-size:14.5px;flex:1}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .dl{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 11px;border-radius:12px;text-decoration:none;color:#fff;
  background:#000;border:1px solid #ffffff40;min-width:150px;transition:transform .15s,background .15s,box-shadow .15s}
 .dl:hover{transform:translateY(-2px);box-shadow:0 8px 18px -6px var(--c);border-color:#fff}
@@ -212,25 +216,25 @@ main{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-tem
 .dl.soon{opacity:.55;cursor:default;border-style:dashed}.dl.soon:hover{transform:none;box-shadow:none}
 .dl.pick{outline:3px solid #facc15;outline-offset:2px}
 .dl.pick::after{content:var(--mine,"내 기기");font-size:10.5px;font-weight:700;background:#facc15;color:#111;border-radius:5px;padding:0 5px;margin-left:4px;white-space:nowrap}
-.links{margin:12px 0 0;font-size:13px;color:#8d9abb}
-.langs{margin:-4px 0 14px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px;color:#8d9abb}
-.langs b{color:#cbd5e1;font-weight:700;margin-right:2px}
+.links{margin:24px 0 0;font-size:13px;color:#9aa7c4}
+.langs{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;font-size:13px;color:#8d9abb}
+.langs b{color:#cbd5e1;font-weight:700;margin-right:4px}
 .langs span{padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 45%,#0000);border:1px solid #ffffff1f;color:#f1f5f9;font-weight:600}
 .langs small{flex-basis:100%;font-size:12.5px}
 .langbar{margin-top:14px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
 .langbar label{font-size:14px;color:#c3cbe0;font-weight:700}
 .langbar select{font:inherit;font-size:14px;padding:7px 34px 7px 14px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 10px center/18px;color:#fff;appearance:none;cursor:pointer}
 .langbar select option{color:#111}
-.empty{grid-column:1/-1;text-align:center;color:#8d9abb;padding:40px 10px;display:none}
+.empty{grid-column:1/-1;text-align:center;color:#c3cbe0;padding:40px 10px;display:none}
 .empty.show{display:block}
-.next{border:2px dashed #ffffff26;background:transparent;align-items:center;justify-content:center;text-align:center;padding:30px;min-height:260px;color:#8d9abb}
+.next{border:2px dashed #ffffff40;background:#1a2340cc;align-items:center;justify-content:center;text-align:center;padding:30px;min-height:260px;color:#b9c5de}
 .next b{display:block;font-size:19px;color:#e2e8f0;margin:8px 0 4px}.next .plus{font-size:42px;line-height:1;color:#a78bfa}
-.howto{max-width:1180px;margin:0 auto 10px;padding:0 16px;color:#8d9abb;font-size:13.5px}
+.howto{max-width:1180px;margin:0 auto 16px;padding:0 16px;color:#8d9abb;font-size:13.5px}
 .howto details{background:#121a2f;border:1px solid #ffffff14;border-radius:14px;padding:12px 16px}
 .howto summary{cursor:pointer;color:#cbd5e1;font-weight:700}
-footer{text-align:center;color:#6b7896;font-size:13px;padding:24px 16px 40px}
-.vids{margin:0 0 14px}
-.vids>b{display:block;font-size:13px;color:#cbd5e1;margin:0 0 7px}
+footer{text-align:center;color:#b9c5de;font-size:13px;padding:24px 16px 40px}
+.vids{margin:24px 0 0}
+.vids>b{display:block;font-size:13px;color:#cbd5e1;margin:0 0 8px}
 .vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .vt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:5px;min-width:0}
 .vimg{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#0008;border:1px solid #ffffff1f}
@@ -259,19 +263,21 @@ footer{text-align:center;color:#6b7896;font-size:13px;padding:24px 16px 40px}
 @media(max-width:420px){main{grid-template-columns:minmax(0,1fr)}.dl{min-width:0;flex:1 1 140px}}
 /* 카드 칸 줄맞춤(디자인 12-20): 같은 행 카드끼리 표지·이름·소개·설명·영상·사용 언어·버튼·약관이 같은 높이에서 시작 */
 .vids.none,.links:empty{margin:0}
-.btns{align-content:flex-start;row-gap:13px}.langs{align-content:flex-start}
+/* 칸 간격(디자인 12-20 2차): 8px 리듬 — 칸과 칸 사이 24, 짝(소개→설명) 16, 칸 제목→내용 8, 카드 사이 32 */
+.btns{align-content:flex-start;row-gap:16px}.langs{align-content:flex-start}
 .dl{position:relative;flex:1 1 auto}
 .dl.pick::after{position:absolute;top:-9px;right:8px;margin:0;line-height:1.5;box-shadow:0 2px 6px #0008}
 @supports (grid-template-rows:subgrid){
  main{row-gap:0}
- .app{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;margin-bottom:22px}
+ .app{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;margin-bottom:32px}
  .app.hide{display:none}
  .app{min-width:0}
  .app.next{display:flex;grid-row:span 8}
  .body{display:contents}
- .body>*{align-self:start;margin-left:20px;margin-right:20px}
- .body>.head{margin-top:18px}
- .body>.links{margin-bottom:20px}
+ .body>*{align-self:start;margin-left:24px;margin-right:24px}
+ .body>.head{margin-top:24px}
+ .body>.links{margin-bottom:24px}
+ .body>.links:empty{margin-bottom:24px}
  .desc{flex:none}
 }
 """
@@ -341,7 +347,7 @@ def build():
 <meta property="og:title" content="NovaWorks — 프로그램 내려받기">
 <meta property="og:description" content="레디포트·Mirago·워키·WordPeek·서울 부동산 인사이트 — PC·휴대폰용 앱을 한곳에서.">
 <meta property="og:image" content="img/walkie-cover.jpg">
-<style>{CSS}</style></head><body>
+<style>{CSS.replace("@PATTERN@", PATTERN_URI)}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d7fe"/><stop offset=".5" stop-color="#ffce00"/><stop offset="1" stop-color="#ff3a44"/></linearGradient></svg>
 <header class="hero">
  <div class="logo"><i></i>NovaWorks</div>
