@@ -287,7 +287,7 @@
    "id": "walkie",
    "name": "워키 Walkie Board",
    "tagline": "말하면서, 같은 판에 바로 그리는 공간",
-   "desc": "여럿이 통화하면서 한 보드에 함께 쓰고 그려요. 회의·공부·기획에 딱. 2026년 말까지 무료 베타예요.",
+   "desc": "여럿이 통화하면서 한 보드에 함께 쓰고 그려요. 회의·공부·기획에 딱. 2027년 3월 말까지 무료 베타예요.",
    "color": "#4338ca",
    "platforms": [
     "pc",
@@ -328,7 +328,7 @@
     "en": {
      "name": "Walkie Board",
      "tagline": "Talk and draw together on the same board",
-     "desc": "Call with others while you write and draw on one shared board. Great for meetings, study and planning. Free beta until the end of 2026.",
+     "desc": "Call with others while you write and draw on one shared board. Great for meetings, study and planning. Free beta until the end of March 2027.",
      "badges": [
       "Free beta",
       "PC",
@@ -357,7 +357,7 @@
     "fr": {
      "name": "Walkie Board",
      "tagline": "Parlez et dessinez ensemble sur le même tableau",
-     "desc": "Appelez à plusieurs tout en écrivant et en dessinant sur un même tableau partagé. Idéal pour les réunions, les études et la planification. Bêta gratuite jusqu'à fin 2026.",
+     "desc": "Appelez à plusieurs tout en écrivant et en dessinant sur un même tableau partagé. Idéal pour les réunions, les études et la planification. Bêta gratuite jusqu'à fin mars 2027.",
      "badges": [
       "Bêta gratuite",
       "PC",

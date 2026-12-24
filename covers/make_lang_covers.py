@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 TEXT = {
  ("walkie", "en"): {"h": "Talk and draw<br>together on one board", "s": "Group calls · Chat · Shared whiteboard",
-                    "p": ["Free beta", "Free until the end of 2026"], "fs": 46, "shot": "walkie-en-shot.png"},
+                    "p": ["Free beta", "Free until the end of March 2027"], "fs": 46, "shot": "walkie-en-shot.png"},
  ("walkie", "fr"): {"h": "Parlez et dessinez<br>ensemble sur un tableau", "s": "Appels de groupe · Chat · Tableau partagé",
-                    "p": ["Bêta gratuite", "Gratuit jusqu'à fin 2026"], "fs": 44, "shot": "walkie-fr-shot.png"},
+                    "p": ["Bêta gratuite", "Gratuit jusqu'à fin mars 2027"], "fs": 44, "shot": "walkie-fr-shot.png"},
 }
 HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}html,body{width:1140px;height:600px;overflow:hidden}
