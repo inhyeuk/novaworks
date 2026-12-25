@@ -177,7 +177,7 @@ a{color:inherit}
 .hero .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.5px;opacity:.95}
 .hero .logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#38bdf8);display:inline-block;box-shadow:0 6px 20px #38bdf866}
 .hero h1{margin:18px 0 8px;font-size:clamp(28px,5vw,46px);line-height:1.25;font-weight:800}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#cdbfff,#9ae0fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;color:#cdbfff}
 .hero p{margin:0 auto;max-width:620px;color:#c3cbe0}
 .chips{margin-top:22px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .chips button{font:inherit;font-size:14px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;padding:7px 16px;border-radius:999px;cursor:pointer}
