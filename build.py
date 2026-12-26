@@ -170,7 +170,7 @@ PATTERN_URI = "data:image/svg+xml," + __import__("urllib.parse").parse.quote(PAT
 
 CSS = """
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif;background:#1f2944 url("@PATTERN@") repeat 0 0/160px;color:#e8ecf6}
+body{word-break:keep-all;overflow-wrap:anywhere;margin:0;font:16px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif;background:#1f2944 url("@PATTERN@") repeat 0 0/160px;color:#e8ecf6}
 a{color:inherit}
 .hero{position:relative;overflow:hidden;padding:64px 20px 56px;text-align:center;
  background:radial-gradient(1200px 500px at 15% -10%,#6d28d9 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#0ea5e9 0,transparent 55%),transparent}
@@ -346,7 +346,7 @@ def build():
 <meta name="description" content="NovaWorks 가 만든 앱을 PC·휴대폰용 모두 한곳에서 무료로 내려받으세요.">
 <meta property="og:title" content="NovaWorks — 프로그램 내려받기">
 <meta property="og:description" content="레디포트·Mirago·워키·WordPeek·서울 부동산 인사이트 — PC·휴대폰용 앱을 한곳에서.">
-<meta property="og:image" content="img/walkie-cover.jpg">
+<meta property="og:image" content="https://inhyeuk.github.io/novaworks/img/og-cover.jpg">
 <style>{CSS.replace("@PATTERN@", PATTERN_URI)}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d7fe"/><stop offset=".5" stop-color="#ffce00"/><stop offset="1" stop-color="#ff3a44"/></linearGradient></svg>
 <header class="hero">
@@ -371,6 +371,7 @@ def build():
 <script>{JS}</script>
 </body></html>
 '''
+    page = page.replace(' loading="lazy">', '>', 1) if ' data-k="' in page.split(' loading="lazy">',1)[0][-80:] else page
     (ROOT / "index.html").write_text(page, encoding="utf-8")
     print("index.html", len(page), "bytes,", len(apps), "apps")
 
